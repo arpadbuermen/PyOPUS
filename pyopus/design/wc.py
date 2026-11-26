@@ -1184,7 +1184,16 @@ class WorstCase(object):
 		# Initial worst performance
 		atWorstCase=result['nominal_wcop']
 		# print("initial", atWorstCase, atOpx)
-		
+
+		# Performance evaluation failed at worst op parameters, stop
+		if atWorstCase is None:
+			if self.debug:
+				DbgMsgOut("WC", f"  Evaluation failed at worst op parameters, stopping ({dbgName(wcName, component)})")
+			result['status']="FAILED"
+			result['passes']=0
+			result['evals']=np.array(nevals).sum()
+			return result, analysisCount
+
 		atPass=0
 		inNdxStat=[]
 		inNdxOp=[]
@@ -1193,6 +1202,13 @@ class WorstCase(object):
 			# Assume op parameters did not change
 			opChanged=False
 			
+			# Performance evaluation failed in previous pass, stop
+			if atWorstCase is None:
+				if self.debug:
+					DbgMsgOut("WC", f"  Evaluation failed in previous pass, stopping ({dbgName(wcName, component)})")
+				result['status']="FAILED"
+				break
+
 			# Confirm op parameters
 			if self.alternating and atPass>0:
 				# print("before", atWorstCase, atOpx)
@@ -1212,9 +1228,11 @@ class WorstCase(object):
 				# print("after", atWorstCase, atOpx)
 				
 				# Get new worst case
+				# If evaluation failed at new op parameters, keep the old ones
 				newWorstCase=result1['nominal_wcop']
 				if (
-						((lower and newWorstCase<atWorstCase) or (not lower and newWorstCase>atWorstCase)) and 
+						newWorstCase is not None and
+						((lower and newWorstCase<atWorstCase) or (not lower and newWorstCase>atWorstCase)) and
 						(np.abs(newWorstCase-atWorstCase)/np.abs(result['nominal']-atWorstCase)>=self.constrTol)
 				): 
 					opChanged=True
@@ -1424,9 +1442,10 @@ class WorstCase(object):
 			txt+=" < " if res['type']=='upper' else " > "
 			txt+=fmtF(res["wc"], nResult, nPrec)
 			if res['type'] in measure:
-				if (
+				# Failed worst case (wc is None) is reported as a violation
+				if res['wc'] is not None and (
 					(res['type']=='lower' and res['wc']>=measure['lower']) or
-					(res['type']=='upper' and res['wc']<=measure['upper']) 
+					(res['type']=='upper' and res['wc']<=measure['upper'])
 				):
 					txt+="   "
 				else:
