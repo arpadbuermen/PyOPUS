@@ -18,7 +18,7 @@ from ..misc.debug import DbgMsgOut, DbgMsg
 from ..evaluator.performance import updateAnalysisCount, PerformanceEvaluator
 from ..evaluator.aggregate import formatParameters
 from .cbd import CornerBasedDesign
-from .wc import WorstCase
+from .wc import WorstCase, dbgName
 import numpy as np
 import itertools
 from copy import deepcopy
@@ -425,7 +425,13 @@ class YieldTargeting(object):
 				wcVal=res['wc']
 				key=(wcName, wcType)
 				keys.add(key)
-				
+
+				# Worst case computation failed, no corner can be constructed
+				if wcVal is None:
+					if self.debug:
+						DbgMsgOut("YT", f"  Worst case failed for {dbgName(wcName, wcComp)}, {wcType}, no corner")
+					continue
+
 				# Construct corner definition
 				params={}
 				params.update(res['op'])
