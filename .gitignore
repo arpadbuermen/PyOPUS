@@ -9,7 +9,6 @@ staging
 *.o
 *.a
 *.obj
-*.lib
 *.pyd
 *egg-info
 __pycache__
