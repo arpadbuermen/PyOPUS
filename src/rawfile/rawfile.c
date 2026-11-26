@@ -724,6 +724,7 @@ npy_intp readDims(char **string, npy_intp **dim, npy_intp *dimSize, int *nDim) {
 	// Try to match opening bracket
 	if (**string=='[') {
 		bracket++;
+		(*string)++;
 	}
 
 	*nDim=0;
@@ -748,7 +749,7 @@ npy_intp readDims(char **string, npy_intp **dim, npy_intp *dimSize, int *nDim) {
 		// Check for separator
 		if (**string==',') {
 			// Comma, continue
-			(*string++);
+			(*string)++;
 			skipSpaces(string);
 		} else if (bracket && **string==']' && *((*string)+1)=='[') {
 			// in brackets, ][, continue
@@ -1461,9 +1462,23 @@ static PyObject *raw_read(PyObject *self, PyObject *args) {
 					plotTitle=PyUnicode_InternFromString("");
 				if (!plotDate)
 					plotDate=PyUnicode_InternFromString("");
-			  
-				tuple=PyTuple_Pack(6, data, dflScale, scales, plotTitle, plotDate, plotName);
-				if (!tuple) {
+				if (!plotName)
+					plotName=PyUnicode_InternFromString("");
+				// No variables, no default scale
+				if (!dflScale) {
+					Py_INCREF(Py_None);
+					dflScale=Py_None;
+				}
+
+				if (!plotTitle || !plotDate || !plotName) {
+					// Out of memory
+					status=1;
+					if (debugMode) {
+						fprintf(df, "raw_read: failed to allocate default plot strings.\n");
+					}
+				} else
+					tuple=PyTuple_Pack(6, data, dflScale, scales, plotTitle, plotDate, plotName);
+				if (!status && !tuple) {
 					// Out of memory
 					status=1;
 					if (debugMode) {
