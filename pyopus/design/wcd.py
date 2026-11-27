@@ -664,7 +664,25 @@ class WorstCaseDistance(WorstCase):
 		
 		# Initial worst performance
 		atWorstCase=result['nominal_wcop']
-		
+
+		# Performance evaluation failed at worst op parameters, stop
+		if atWorstCase is None:
+			if self.debug:
+				DbgMsgOut("WCD", f"  Evaluation failed at worst op parameters, stopping ({dbgName(wcName, component)})")
+			result['wc']=None
+			result['dist']=None
+			if self.linearWc:
+				result['linwc']=None
+				result['lindist']=None
+			result['status']="FAILED"
+			result['name']=wcName
+			result['component']=component
+			result['target']=target
+			result['passes']=0
+			result['type']="lower" if lower else "upper"
+			result['evals']=np.array(nevals).sum()
+			return result, analysisCount
+
 		# Determine the type of the WCD problem
 		alternating=self.alternating
 		if (lower and atWorstCase>=target) or (not lower and atWorstCase<=target):
@@ -688,7 +706,14 @@ class WorstCaseDistance(WorstCase):
 		while True:
 			# Assume op parameters did not change
 			opChanged=False
-			
+
+			# Performance evaluation failed in previous pass, stop
+			if atWorstCase is None:
+				if self.debug:
+					DbgMsgOut("WCD", f"  Evaluation failed in previous pass, stopping ({dbgName(wcName, component)})")
+				result['status']="FAILED"
+				break
+
 			# Confirm op parameters
 			if alternating and atPass>0:
 				# Start with small step
@@ -888,7 +913,7 @@ class WorstCaseDistance(WorstCase):
 		result['evals']=np.array(nevals).sum()
 		
 		# Verify if result is outside search region
-		if result['status']=='OK':
+		if result['status']=='OK' and result['wc'] is not None:
 			# Check if it is in the search region
 			constraint=(result['wc']-result['target'])/norm
 			if result['type']=='lower':
