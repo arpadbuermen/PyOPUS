@@ -14,19 +14,19 @@ import sys
 if __name__=='__main__':
 	atDesign={
 		# Result of design across corners
-		  'c_out':   2.8852280372378700e-13,
-         'diff_l':   5.3402853484692797e-07,
-         'diff_w':   3.4563993027893283e-06,
-         'load_l':   1.1056578407889578e-06,
-         'load_w':   7.6899353417584054e-06,
-         'mirr_l':   1.5263724437476222e-06,
-        'mirr_ld':   1.9439720378813730e-06,
-         'mirr_w':   2.8786112532651236e-05,
-        'mirr_wd':   3.4300615708270389e-06,
-        'mirr_wo':   2.8077758932523003e-05,
-          'out_l':   4.6535509942194506e-07,
-          'out_w':   1.8937265041871830e-05,
-          'r_out':   5.8714657978723162e+03,
+		  'c_out':   8.9927771078152417e-13,
+		 'diff_l':   5.5010127459253703e-07,
+		 'diff_w':   5.3904971215621194e-06,
+		 'load_l':   4.5632010212870358e-07,
+		 'load_w':   1.2903462611747256e-05,
+		 'mirr_l':   1.0780160698495493e-06,
+		'mirr_ld':   6.7678926089552582e-07,
+		 'mirr_w':   3.5964595324068664e-05,
+		'mirr_wd':   3.9105057741823637e-06,
+		'mirr_wo':   1.2231772290762777e-05,
+		  'out_l':   4.3744273095898316e-07,
+		  'out_w':   9.4938237518467491e-06,
+		  'r_out':   4.9902298597233967e+03,
 	}
 	
 	# Create corner with the Monte Carlo model
@@ -79,36 +79,36 @@ if __name__=='__main__':
 
 # Result
 # All parameters
-#       cmrr >     6.00000e+01 wc=    5.99808e+01 wcd=    2.78017e+00 neval= 121 1 OK
-#       gain >     6.00000e+01 wc=    6.09606e+01 wcd=    1.73206e+01 neval= 178 2 OUTSIDE+
-#       isup <     1.00000e-03 wc=    2.31746e-04 wcd=    2.48183e+01 neval= 218 1 SENS+
-#     out_op >    -1.25000e-02 wc=   -1.25008e-02 wcd=    1.30110e+00 neval= 116 1 OK
-#     out_op <     1.25000e-02 wc=    1.25000e-02 wcd=    1.85152e+00 neval= 115 1 OK
-#   overshdn <     1.50000e-01 wc=    1.50084e-01 wcd=    1.44942e+01 neval= 335 1 OK
-#   overshup <     1.50000e-01 wc=    1.50035e-01 wcd=    1.12612e+01 neval= 702 2 OK
+#       cmrr >     6.00000e+01 wc=    5.99821e+01 wcd=    5.65606e+00 neval= 493 2 OK
+#       gain >     6.00000e+01 wc=    5.99999e+01 wcd=    3.79700e+00 neval= 287 1 OK
+#       isup <     1.00000e-03 wc=    1.65910e-04 wcd=    2.64575e+01 neval= 410 2 SENS+
+#     out_op >    -1.25000e-02 wc=   -1.25046e-02 wcd=    1.11106e+00 neval= 287 1 OK
+#     out_op <     1.25000e-02 wc=    1.25000e-02 wcd=    2.27275e+00 neval= 246 1 OK
+#   overshdn <     1.50000e-01 wc=    1.50160e-01 wcd=    9.43305e+00 neval= 809 2 OK
+#   overshup <     1.50000e-01 wc=    1.28472e-01 wcd=    2.63603e+01 neval= 366 2 OUTSIDE+
 #   ph_slope <     0.00000e+00 wc=   -0.00000e+00 wcd=    0.00000e+00 neval= 137 1 SENS0
-#         pm >     5.00000e+01 wc=    4.99933e+01 wcd=    8.89158e+00 neval= 181 1 OK
-#   psrr_vdd >     6.00000e+01 wc=    5.99730e+01 wcd=    1.02056e+01 neval= 435 2 OK
-#   psrr_vss >     6.00000e+01 wc=    5.99867e+01 wcd=    2.67589e+00 neval= 121 1 OK
-#     slewdn >     2.00000e+06 wc=    1.77840e+07 wcd=    2.31401e+01 neval= 419 4 OUTSIDE+
-#     slewup >     2.00000e+06 wc=    5.02999e+06 wcd=    3.24580e+01 neval= 322 2 OUTSIDE+
-#      swing >     1.00000e+00 wc=    9.99576e-01 wcd=    1.08618e+01 neval= 141 1 OK
-#     tsetdn <     1.00000e-06 wc=    8.41779e-08 wcd=    2.68758e+01 neval= 376 1 SENS+
-#     tsetup <     1.00000e-06 wc=    1.63227e-07 wcd=    2.51183e+01 neval= 404 2 OUTSIDE+
-#       ugbw >     1.00000e+07 wc=    1.22725e+07 wcd=    2.86716e+01 neval= 663 2 OUTSIDE+
-# vds_drv[0] >     0.00000e+00 wc=    5.76485e-02 wcd=    1.73206e+01 neval= 227 2 OUTSIDE+
-# vds_drv[1] >     0.00000e+00 wc=   -6.40022e-04 wcd=    1.54281e+01 neval= 141 1 OK
-# vds_drv[2] >     0.00000e+00 wc=    8.05965e-02 wcd=    1.00000e+01 neval= 122 1 OUTSIDE+
-# vds_drv[3] >     0.00000e+00 wc=   -4.40709e-04 wcd=    3.10851e+00 neval= 139 1 OK
-# vds_drv[4] >     0.00000e+00 wc=    4.38274e-01 wcd=    2.42972e+01 neval= 149 1 SENS+
-# vds_drv[5] >     0.00000e+00 wc=    7.77519e-02 wcd=    1.00000e+01 neval= 113 1 OUTSIDE+
-# vds_drv[6] >     0.00000e+00 wc=    1.09603e-01 wcd=    1.41421e+01 neval= 121 1 OUTSIDE+
-# vds_drv[7] >     0.00000e+00 wc=    4.01996e-01 wcd=    2.23607e+01 neval= 250 1 SENS+
-# vgs_drv[0] >     0.00000e+00 wc=   -6.37496e-05 wcd=    9.36491e+00 neval= 270 1 OK
-# vgs_drv[1] >     0.00000e+00 wc=   -1.72774e-06 wcd=    1.04752e+01 neval= 331 1 OK
-# vgs_drv[2] >     0.00000e+00 wc=    1.38052e-01 wcd=    1.35316e+01 neval= 135 1 OUTSIDE+
-# vgs_drv[3] >     0.00000e+00 wc=    1.25590e-01 wcd=    2.00000e+01 neval= 129 1 OUTSIDE+
-# vgs_drv[4] >     0.00000e+00 wc=    1.27375e-01 wcd=    1.95970e+01 neval= 159 1 OUTSIDE+
-# vgs_drv[5] >     0.00000e+00 wc=    5.27653e-02 wcd=    2.23440e+01 neval= 239 2 OUTSIDE+
-# vgs_drv[6] >     0.00000e+00 wc=    6.18243e-02 wcd=    2.23315e+01 neval= 256 2 OUTSIDE+
-# vgs_drv[7] >     0.00000e+00 wc=    1.24531e-01 wcd=    1.41421e+01 neval= 208 2 OUTSIDE+
+#         pm >     5.00000e+01 wc=    4.99919e+01 wcd=    1.43885e+01 neval= 243 1 OK
+#   psrr_vdd >     6.00000e+01 wc=    5.99940e+01 wcd=    2.67064e+00 neval= 223 1 OK
+#   psrr_vss >     6.00000e+01 wc=    5.99930e+01 wcd=    5.61197e+00 neval= 308 2 OK
+#     slewdn >     2.00000e+06 wc=    4.16403e+06 wcd=    2.73623e+01 neval=1886 5 OUTSIDE+
+#     slewup >     2.00000e+06 wc=    4.24478e+06 wcd=    2.62840e+01 neval= 419 1 OUTSIDE+
+#      swing >     1.00000e+00 wc=    1.02518e+00 wcd=    2.23012e+01 neval= 232 1 OUTSIDE+
+#     tsetdn <     1.00000e-06 wc=    2.26909e-07 wcd=    2.21338e+01 neval= 216 2 SENS+
+#     tsetup <     1.00000e-06 wc=    2.62702e-07 wcd=    2.09363e+01 neval= 217 1 SENS+
+#       ugbw >     1.00000e+07 wc=    9.99659e+06 wcd=    1.31110e+01 neval= 631 2 OK
+# vds_drv[0] >     0.00000e+00 wc=    1.40620e-01 wcd=    1.73205e+01 neval= 131 1 OUTSIDE+
+# vds_drv[1] >     0.00000e+00 wc=    3.46203e-04 wcd=    1.67257e+01 neval= 147 1 OK
+# vds_drv[2] >     0.00000e+00 wc=    7.47976e-02 wcd=    1.00000e+01 neval= 133 1 OUTSIDE+
+# vds_drv[3] >     0.00000e+00 wc=   -3.24188e-04 wcd=    7.42543e+00 neval= 158 1 OK
+# vds_drv[4] >     0.00000e+00 wc=    4.81821e-01 wcd=    2.23607e+01 neval= 236 2 OUTSIDE+
+# vds_drv[5] >     0.00000e+00 wc=    7.36187e-02 wcd=    1.00000e+01 neval= 113 1 OUTSIDE+
+# vds_drv[6] >     0.00000e+00 wc=    1.18393e-01 wcd=    1.41421e+01 neval= 118 1 OUTSIDE+
+# vds_drv[7] >     0.00000e+00 wc=    4.59745e-01 wcd=    2.23607e+01 neval= 191 1 SENS+
+# vgs_drv[0] >     0.00000e+00 wc=   -1.23985e-07 wcd=    4.04333e+00 neval= 341 1 OK
+# vgs_drv[1] >     0.00000e+00 wc=   -2.39149e-05 wcd=    4.52228e+00 neval= 218 1 OK
+# vgs_drv[2] >     0.00000e+00 wc=    9.09823e-02 wcd=    1.27425e+01 neval= 140 1 OUTSIDE+
+# vgs_drv[3] >     0.00000e+00 wc=    3.71629e-02 wcd=    1.96746e+01 neval= 128 1 OUTSIDE+
+# vgs_drv[4] >     0.00000e+00 wc=    7.56588e-02 wcd=    1.93185e+01 neval= 192 1 OUTSIDE+
+# vgs_drv[5] >     0.00000e+00 wc=    9.86223e-03 wcd=    2.00000e+01 neval= 215 2 OUTSIDE+
+# vgs_drv[6] >     0.00000e+00 wc=    1.05846e-02 wcd=    2.00002e+01 neval= 228 2 OUTSIDE+
+# vgs_drv[7] >     0.00000e+00 wc=    8.58691e-02 wcd=    2.00000e+01 neval= 577 2 OUTSIDE+

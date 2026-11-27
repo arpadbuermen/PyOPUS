@@ -18,19 +18,19 @@ if __name__=='__main__':
 	# Result of yield targeting
 	atDesign={
 		# After yield targetting (beta=3)
-		   'c_out':   1.4739838359236524e-12,
-		  'diff_l':   1.2597285445283963e-06,
-		  'diff_w':   8.3994794217393806e-06,
-		  'load_l':   1.4542805302185916e-06,
-		  'load_w':   2.6523080118957069e-05,
-		  'mirr_l':   2.9367139787006403e-07,
-		 'mirr_ld':   6.8538391906549866e-07,
-		  'mirr_w':   2.4958809730416396e-05,
-		 'mirr_wd':   5.2541110540036641e-06,
-		 'mirr_wo':   1.3424657533961084e-05,
-		   'out_l':   3.1611399240262771e-07,
-		   'out_w':   4.8640988318250056e-05,
-		   'r_out':   2.9094882070389526e+03,
+		   'c_out':   9.5537235290798509e-13,
+		  'diff_l':   1.0658148158983008e-06,
+		  'diff_w':   6.5013057901064406e-06,
+		  'load_l':   1.8508141777987862e-06,
+		  'load_w':   1.7279146059387616e-05,
+		  'mirr_l':   1.4093974490004466e-06,
+		 'mirr_ld':   7.3743199883038955e-07,
+		  'mirr_w':   2.2719257009593370e-05,
+		 'mirr_wd':   1.6958385464233149e-06,
+		 'mirr_wo':   1.7156644921472576e-05,
+		   'out_l':   2.6680173515769919e-07,
+		   'out_w':   1.1692244166193500e-05,
+		   'r_out':   1.1678997023822742e+01,
 	}
 
 	# Worst case performances (skip area, transistor op conditions, and auxiliary measures)
@@ -101,18 +101,18 @@ if __name__=='__main__':
 	cOS.finalize()
 
 	# beta=3, expected yield for a single spec: 0.99865
-	# Specs near boundary: 4
-	# Lower bound for yield: 1-4*(1-0.99865)=0.9946
+	# Specs near boundary: 2
+	# Lower bound for yield: 1-2*(1-0.99865)=0.99730
 	# Upper bound for yield: 0.99865
 
 	# Result, after yield targetting (beta=3)
 	#       cmrr >    6.00000e+01 yield=   1.00000e+00 = 1-   0.00000e+00 feasible=10000 failed=   0
 	#       gain >    6.00000e+01 yield=   1.00000e+00 = 1-   0.00000e+00 feasible=10000 failed=   0
 	#       isup <    1.00000e-03 yield=   1.00000e+00 = 1-   0.00000e+00 feasible=10000 failed=   0
-	#     out_op <    1.25000e-02 yield=   9.99100e-01 = 1-   9.00000e-04 feasible=9991 failed=   0
-	#     out_op >   -1.25000e-02 yield=   9.99900e-01 = 1-   1.00000e-04 feasible=9999 failed=   0
+	#     out_op <    1.25000e-02 yield=   9.98500e-01 = 1-   1.50000e-03 feasible=9985 failed=   0
+	#     out_op >   -1.25000e-02 yield=   9.99300e-01 = 1-   7.00000e-04 feasible=9993 failed=   0
 	#   overshdn <    1.50000e-01 yield=   1.00000e+00 = 1-   0.00000e+00 feasible=10000 failed=   0
-	#   overshup <    1.50000e-01 yield=   9.99700e-01 = 1-   3.00000e-04 feasible=9997 failed=   0
+	#   overshup <    1.50000e-01 yield=   1.00000e+00 = 1-   0.00000e+00 feasible=10000 failed=   0
 	#         pm >    5.00000e+01 yield=   1.00000e+00 = 1-   0.00000e+00 feasible=10000 failed=   0
 	#   psrr_vdd >    6.00000e+01 yield=   1.00000e+00 = 1-   0.00000e+00 feasible=10000 failed=   0
 	#   psrr_vss >    6.00000e+01 yield=   1.00000e+00 = 1-   0.00000e+00 feasible=10000 failed=   0
@@ -121,6 +121,6 @@ if __name__=='__main__':
 	#      swing >    1.00000e+00 yield=   1.00000e+00 = 1-   0.00000e+00 feasible=10000 failed=   0
 	#     tsetdn <    1.00000e-06 yield=   1.00000e+00 = 1-   0.00000e+00 feasible=10000 failed=   0
 	#     tsetup <    1.00000e-06 yield=   1.00000e+00 = 1-   0.00000e+00 feasible=10000 failed=   0
-	#       ugbw >    1.00000e+07 yield=   9.99300e-01 = 1-   7.00000e-04 feasible=9993 failed=   0
-	#
-	# total yield=   9.98000e-01 = 1-   2.00000e-03
+	#       ugbw >    1.00000e+07 yield=   1.00000e+00 = 1-   0.00000e+00 feasible=10000 failed=   0
+	# 
+	# total yield=   9.97800e-01 = 1-   2.20000e-03
