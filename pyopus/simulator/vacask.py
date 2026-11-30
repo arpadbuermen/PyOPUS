@@ -31,13 +31,14 @@ import re
 import platform
 import shutil
 import numpy as np
+import copy
 from ..misc.env import environ
 from ..misc.debug import DbgMsgOut, DbgMsg
 from .. import PyOpusError
 
 __all__ = [ 'ipath', 'save_all', 'save_voltage', 'save_current',
 			'save_dvoltage', 'save_dcurrent', 'save_property',
-			'an_op', 'an_dc', 'an_tf', 'an_ac', 'an_tran', 'an_noise', 'Vacask',
+			'an_op', 'an_dc', 'an_tf', 'an_ac', 'an_tran', 'an_noise', 'an_sweep', 'an_general', 'Vacask',
 			'VacaskSimulationResults' ]
 
 simulatorDescription=("Vacask", "VACASK")
@@ -322,11 +323,14 @@ def an_op():
 
 	Equivalent of VACASK ``analysis name op`` simulator command.
 
-	Analysis generators return a list of strings. All but the last member
-	are sweep statements. The last member is the analysis type followed by
-	analysis parameters.
+	Analysis generators return a tuple (sweeps, analysis, depth). *sweeps*
+	is a list of sweep statements, outermost first. *analysis* is the
+	analysis type followed by analysis parameters. *depth* is the number of
+	outer sweeps whose sweep points are split into separate results. Sweeps
+	that form the scale of the analysis (e.g. the sweep of a DC analysis)
+	are not counted in *depth*.
 	"""
-	return [ 'op' ]
+	return [], 'op', 0
 
 def an_dc(start, stop, sweep, points, name, parameter, index=None):
 	"""
@@ -364,7 +368,7 @@ def an_dc(start, stop, sweep, points, name, parameter, index=None):
 	else:
 		devStr='instance='+_valueStr(str(name))+' parameter='+_valueStr(str(parameter))
 
-	return [ 'sweep dcsweep '+devStr+' '+_sweepSpec(start, stop, sweep, points), 'op' ]
+	return [ 'sweep dcsweep '+devStr+' '+_sweepSpec(start, stop, sweep, points) ], 'op', 0
 
 def an_tf(src, outp=None, outn=None, outcur=None):
 	"""
@@ -386,7 +390,7 @@ def an_tf(src, outp=None, outn=None, outcur=None):
 
 	Equivalent of VACASK ``analysis name dcxf out=...`` simulator command.
 	"""
-	return [ 'dcxf out='+_outSpec(outp, outn, outcur, 'TF') ]
+	return [], 'dcxf out='+_outSpec(outp, outn, outcur, 'TF'), 0
 
 def an_ac(start, stop, sweep, points):
 	"""
@@ -404,7 +408,7 @@ def an_ac(start, stop, sweep, points):
 	``analysis name ac from=start to=stop mode="sweep" points=points``
 	simulator command.
 	"""
-	return [ 'ac '+_sweepSpec(start, stop, sweep, points) ]
+	return [], 'ac '+_sweepSpec(start, stop, sweep, points), 0
 
 def an_tran(step, stop, start=0.0, maxStep=None, uic=False):
 	"""
@@ -425,12 +429,12 @@ def an_tran(step, stop, start=0.0, maxStep=None, uic=False):
 	if uic:
 		if maxStep is None:
 			maxStep=step
-		return [ 'tran step='+str(step)+' stop='+str(stop)+' start='+str(start)+' maxstep='+str(maxStep)+' icmode="uic"' ]
+		return [], 'tran step='+str(step)+' stop='+str(stop)+' start='+str(start)+' maxstep='+str(maxStep)+' icmode="uic"', 0
 	else:
 		if maxStep is None:
-			return [ 'tran step='+str(step)+' stop='+str(stop)+' start='+str(start) ]
+			return [], 'tran step='+str(step)+' stop='+str(stop)+' start='+str(start), 0
 		else:
-			return [ 'tran step='+str(step)+' stop='+str(stop)+' start='+str(start)+' maxstep='+str(maxStep) ]
+			return [], 'tran step='+str(step)+' stop='+str(stop)+' start='+str(start)+' maxstep='+str(maxStep), 0
 
 def an_noise(start, stop, sweep, points, input, outp=None, outn=None, outcur=None, ptsSum=1):
 	"""
@@ -457,8 +461,54 @@ def an_noise(start, stop, sweep, points, input, outp=None, outn=None, outcur=Non
 	``analysis name noise out=... in="input" from=start to=stop mode="sweep" points=points``
 	simulator command.
 	"""
-	return [ 'noise out='+_outSpec(outp, outn, outcur, 'NOISE')+' in='+_valueStr(str(input))+' '+_sweepSpec(start, stop, sweep, points) ]
+	return [], 'noise out='+_outSpec(outp, outn, outcur, 'NOISE')+' in='+_valueStr(str(input))+' '+_sweepSpec(start, stop, sweep, points), 0
 
+def an_sweep(name, args={}):
+	"""
+	Constructs a VACASK sweep named *name* with arguments given by *args*.
+
+	Keys of *args* are sweep parameter names. Values are converted to
+	VACASK values (strings are quoted, lists and arrays become vectors,
+	tuples become lists).
+
+	Equivalent of VACASK ``sweep name arg1=value1 arg2=value2 ...``
+	statement. The result can be passed as a member of the *sweeps* list
+	in :func:`an_general`.
+	"""
+	return 'sweep '+_quoteName(str(name))+''.join(' '+str(k)+'='+_valueStr(v) for k, v in args.items())
+
+def an_general(anType, args={}, sweeps=[], sweepDepth=None):
+	"""
+	Constructs an arbitrary VACASK analysis of type *anType* with arguments
+	given by *args* dictionary and optional sweeps given by *sweeps* list.
+
+	Keys of *args* are analysis parameter names. Values are converted to
+	VACASK values (strings are quoted, lists and arrays become vectors,
+	tuples become lists).
+
+	*sweeps* is a list of complete VACASK sweep statements
+	(``sweep name ...``), outermost sweep first.
+
+	*sweepDepth* is the number of outermost sweeps whose sweep points
+	are split into separate results (see
+	:meth:`VacaskSimulationResults.sweepPoint`). The remaining (innermost)
+	sweeps are treated as part of the analysis, i.e. the first of them
+	becomes the default scale. If *sweepDepth* is not given all sweeps
+	are split (*sweepDepth* equals the length of *sweeps*).
+
+	Equivalent of VACASK sweep statements given by *sweeps* followed by
+	``analysis name anType arg1=value1 arg2=value2 ...`` simulator command.
+	"""
+	if sweepDepth is None:
+		sweepDepth=len(sweeps)
+	elif sweepDepth<0 or sweepDepth>len(sweeps):
+		raise PyOpusError(DbgMsg("VASI", "Sweep depth must be between 0 and the number of sweeps."))
+
+	return (
+		[ str(s) for s in sweeps ],
+		str(anType)+''.join(' '+str(k)+'='+_valueStr(v) for k, v in args.items()),
+		sweepDepth
+	)
 
 class Vacask(Simulator):
 	"""
@@ -498,6 +548,8 @@ class Vacask(Simulator):
 	* ``ac``    - a reference to the :func:`an_ac` function
 	* ``tran``  - a reference to the :func:`an_tran` function
 	* ``noise`` - a reference to the :func:`an_noise` function
+	* ``an``    - a reference to the :func:`an_general` function
+	* ``sweep`` - a reference to the :func:`an_sweep` function
 	* ``ipath`` - a reference to the :func:`ipath` function
 	* ``param`` - a dictionary containing the members of the ``params`` entry
 	  in the simulator job description together with the parameters from the
@@ -509,6 +561,7 @@ class Vacask(Simulator):
 	def __init__(self, binary=None, args=[], debug=0, timeout=None):
 		Simulator.__init__(self, binary, args, debug)
 		self.timeout = timeout
+		self.sweepDepth={}
 		self._compile()
 
 	@classmethod
@@ -562,6 +615,8 @@ class Vacask(Simulator):
 			'ac': an_ac,
 			'tran': an_tran,
 			'noise': an_noise,
+			'an': an_general,
+			'sweep': an_sweep,
 			'ipath': ipath,
 			'param': {},
 		}
@@ -741,10 +796,11 @@ class Vacask(Simulator):
 				self.analysisLocals['param'].clear()
 				self.analysisLocals['param'].update(analysisParams)
 
-				anList=eval(job['command'], globals(), evalEnv)
-				for line in anList[:-1]:
+				anSweeps, anSpec, anDepth=eval(job['command'], globals(), evalEnv)
+				self.sweepDepth[j]=anDepth
+				for line in anSweeps:
 					f.write(line+'\n')
-				f.write('analysis '+_quoteName(self._analysisName(j))+' '+anList[-1]+'\n\n')
+				f.write('analysis '+_quoteName(self._analysisName(j))+' '+anSpec+'\n\n')
 
 			f.write('endc\n')
 
@@ -902,7 +958,8 @@ class Vacask(Simulator):
 			params.update(self.inputParameters)
 			params.update(job['params'])
 			return VacaskSimulationResults(
-				rawData, params=params, variables=job['variables']
+				rawData, params=params, variables=job['variables'],
+				sweepDepth=self.sweepDepth.get(jobIndex, 0)
 			)
 
 	def jobGroupCount(self):
@@ -965,124 +1022,221 @@ class Vacask(Simulator):
 
 		return seq
 
-
+# Single plot per raw file
+# Set sweep depth at construction
+# Build sweep boundaries at construction. 
+# Default index range is full. 
+# sweepPoint() returns results object with boundatries set to given sweep point. 
+# Further calls to sweepPoint() on the returned object return an error. 
+# sweepVars() returns the dictionary of swept parameter values for given sweep point. 
 class VacaskSimulationResults(SimulationResults):
 	"""
 	Objects of this class hold VACASK simulation results.
+
+	VACASK raw files hold only one result (one plot). 
 	"""
 
-	def __init__(self, rawData, params={}, variables={}, results={}):
+	def __init__(self, rawData, params={}, variables={}, results={}, sweepDepth=0):
 		SimulationResults.__init__(self, params, variables, results)
 		self.rawData=rawData
 
-	def title(self, resIndex):
-		"""
-		Return the title of the *resIndex*-th plot.
-		"""
-		if self.rawData is None or resIndex<0 or resIndex>len(self.rawData):
-			raise PyOpusError("Result group index out of bounds.")
+		# Store sweep depth
+		self.sweepDepth=sweepDepth
 
-		return self.rawData[resIndex][3]
+		# Sweep point boundaries
+		self.i1=None
+		self.i2=None
 
-	def date(self, resIndex):
+		# Active range
+		self.range1 = None
+		self.range2 = None
+
+		# Sweep variable values per sweep points (dictionary of vectors)
+		self.sweepVars_={}
+
+		# Default scale name
+		self.dflScaleName=None
+
+		# Assume there is only a single plot in a raw file. 
+		# Vectors are in a dictionary.
+		# Dictionary preserves the order in which entries were added.
+		# First sweepDepth vectors are sweep scales.
+		# Find sweep point boundaries (i1, i2)
+		if rawData is not None:
+			vecs=rawData[0][0]
+			names=list(vecs.keys())
+			if sweepDepth>=len(names):
+				raise PyOpusError("Sweep depth exceeds the number of vectors.")
+
+			# Default scale is the first vector after sweep scales
+			if sweepDepth>0:
+				self.dflScaleName=names[sweepDepth]
+			else:
+				self.dflScaleName=rawData[0][1]
+
+			n=len(vecs[rawData[0][1]])
+			ends=[np.array([n], dtype=np.int64)]
+			for ii in range(sweepDepth):
+				var=vecs[names[ii]]
+				ends.append(np.where(var[1:]!=var[:-1])[0]+1)
+			# unique() sorts the unique values.
+			self.i2=np.unique(np.concatenate(ends))
+			self.i1=np.hstack([0, self.i2[:-1]]).astype(np.int64)
+
+			# Default active range is full range
+			self.range1=0
+			self.range2=len(vecs[names[0]])
+
+			# Collect sweep varibale values, keep sweep ordering
+			for ii in range(sweepDepth):
+				name=names[ii]
+				self.sweepVars_[name]=vecs[name][self.i1]
+
+	def sweepPointCount(self):
 		"""
-		Return the date of the *resIndex*-th plot.
+		Return the number of sweep points. 
 		"""
-		if self.rawData is None or resIndex<0 or resIndex>len(self.rawData):
-			raise PyOpusError("Result group index out of bounds.")
+		return len(self.i1) if self.i1 is not None else 0
 
-		return self.rawData[resIndex][4]
-
-	def name(self, resIndex):
+	def sweepVars(self):
 		"""
-		Return the name of the *resIndex*-th plot.
+		Return sweep variables in a dictionary. 
 		"""
-		if self.rawData is None or resIndex<0 or resIndex>len(self.rawData):
-			raise PyOpusError("Result group index out of bounds.")
+		return self.sweepVars_
+	
+	def sweepPoint(self, index=0):
+		"""
+		Return simulation results for a single sweep point 
+		by returning a shallow copy with corresponding index range. 
 
-		return self.rawData[resIndex][5]
+		Further sweepPoint() calls on the returned object 
+		result in an error. 
+		"""
+		if self.i1 is None:
+			raise PyOpusError("No sweep points found.")
 
-	def vectorNames(self, resIndex=0):
+		# Shallow copy
+		obj=copy.copy(self)
+
+		# Set range
+		obj.range1=self.i1[index]
+		obj.range2=self.i2[index]
+
+		# Remove sweep boundaries
+		obj.i1=None
+		obj.i2=None
+
+		# Sweep variables dictionary 
+		# (create new one to keep the original intact)
+		newDict = { k: v[index] for k, v in self.sweepVars_.items() }
+		obj.sweepVars_ = newDict
+
+		return obj
+
+	def title(self):
+		"""
+		Return the title of the plot.
+		"""
+		if self.rawData is None:
+			raise PyOpusError("No results.")
+
+		return self.rawData[0][3]
+
+	def date(self):
+		"""
+		Return the date of the plot.
+		"""
+		if self.rawData is None:
+			raise PyOpusError("No results.")
+
+		return self.rawData[0][4]
+
+	def name(self):
+		"""
+		Return the name of the plot.
+		"""
+		if self.rawData is None:
+			raise PyOpusError("No results.")
+
+		return self.rawData[0][5]
+
+	def vectorNames(self):
 		"""
 		Returns the names of available vectors.
 		"""
-		if self.rawData is None or resIndex<0 or resIndex>len(self.rawData):
-			raise PyOpusError("Result group index out of bounds.")
+		if self.rawData is None:
+			raise PyOpusError("No results.")
 
-		return list(self.rawData[resIndex][0].keys())
+		return list(self.rawData[0][0].keys())
 
-	def vector(self, name, resIndex=0):
+	def vector(self, name):
 		"""
-		Returns vector named *name* from *resIndex*-th plot.
+		Returns vector named *name*.
 		"""
-		if self.rawData is None or resIndex<0 or resIndex>len(self.rawData):
-			raise PyOpusError("Result group index out of bounds.")
+		if self.rawData is None:
+			raise PyOpusError("No results.")
 
-		resGrp=self.rawData[resIndex]
+		resGrp=self.rawData[0]
 		if name in resGrp[0]:
-			return resGrp[0][name]
+			return resGrp[0][name][self.range1:self.range2]
 		else:
 			raise PyOpusError(f"Vector '{name}' not found.")
 
-	def scaleName(self, vecName=None, resIndex=0):
+	def scaleName(self, vecName=None):
 		"""
 		If *vecName* is specified returns the name of the scale vector
-		corresponding to the specified vector in the *resIndex*-th
-		plot. Usually this is the default scale.
+		corresponding to the specified vector. Usually this is the
+		default scale.
 
 		If *vecName* is not specified returns the name of the vector
-		holding the default scale of the *resIndex*-th plot.
+		holding the default scale.
 		"""
-		if self.rawData is None or resIndex<0 or resIndex>len(self.rawData):
-			raise PyOpusError("Result group index out of bounds.")
+		if self.rawData is None:
+			raise PyOpusError("No results.")
 
-		resGrp=self.rawData[resIndex]
+		resGrp=self.rawData[0]
 
 		if vecName not in resGrp[2]:
-			return resGrp[1]
+			return self.dflScaleName
 		else:
 			return resGrp[2][vecName]
 
-	def scale(self, vecName=None, resIndex=0):
+	def scale(self, vecName=None):
 		"""
 		If *vecName* is specified returns the scale corresponding to
-		the specified vector in the *resIndex*-th plot. Usually this
-		is the default scale.
+		the specified vector. Usually this is the default scale.
 
-		If *vecName* is not specified returns the default scale of the
-		*resIndex*-th plot.
+		If *vecName* is not specified returns the default scale.
 		"""
-		name=self.scaleName(vecName, resIndex)
-		return self.vector(name, resIndex=resIndex)
+		name=self.scaleName(vecName)
+		return self.vector(name)
 
-	def v(self, node1, node2=None, resIndex=0):
+	def v(self, node1, node2=None):
 		"""
 		Retrieves the voltage corresponding to *node1* (voltage between nodes
-		*node1* and *node2* if *node2* is also given) from the *resIndex*-th
-		plot.
+		*node1* and *node2* if *node2* is also given).
 
 		Also used for retrieving results of tf analysis. Set *node1* to
 		``tf(src)``, ``zin(src)``, or ``yin(src)``.
 		"""
 		if node2 is None:
-			return self.vector(node1, resIndex=resIndex)
+			return self.vector(node1)
 		else:
-			return self.vector(node1, resIndex=resIndex)-self.vector(node2, resIndex=resIndex)
+			return self.vector(node1)-self.vector(node2)
 
-	def i(self, name, resIndex=0):
+	def i(self, name):
 		"""
-		Retrieves the current flowing through instance *name* from the
-		*resIndex*-th plot.
+		Retrieves the current flowing through instance *name*.
 
 		Equivalent to VACASK vector ``name:flow(br)``.
 		"""
-		return self.vector(name+":flow(br)", resIndex=resIndex)
+		return self.vector(name+":flow(br)")
 
-	def p(self, name, parameter, index=None, resIndex=0):
+	def p(self, name, parameter, index=None):
 		"""
 		Retrieves the property named *parameter* belonging to instance named
 		*name*. VACASK does not support vector properties so *index* must
-		not be given. The property is retrieved from *resIndex*-th plot.
+		not be given.
 
 		Note that this works only of the property was saved with a
 		corresponding save directive.
@@ -1092,46 +1246,45 @@ class VacaskSimulationResults(SimulationResults):
 		if index is not None:
 			raise PyOpusError("Vector properties are not supported.")
 
-		return self.vector(name+'.'+parameter, resIndex=resIndex)
+		return self.vector(name+'.'+parameter)
 
-	def ns(self, reference, name=None, contrib=None, resIndex=0):
+	def ns(self, reference, name=None, contrib=None):
 		"""
 		Retrieves the noise spectrum density of contribution *contrib* of
-		instance *name* to the input/output noise spectrum density. *reference*
+		instance *name* to the output noise spectrum density. *reference*
 		can be ``'input'`` or ``'output'``.
 
-		If *name* and *contrib* are not given the output or the equivalent
-		input noise spectrum density is returned (depending on the value of
-		*reference*).
+		If *name* and *contrib* are not given the total output or the
+		equivalent total input noise spectrum density is returned (depending
+		on the value of *reference*).
 
 		Partial and total noise spectra are returned as squared noise
-		(in V^2/Hz or A^2/Hz). Input referred spectra are obtained by dividing
-		the output referred spectra by the power gain (vector ``gain``).
+		(in V^2/Hz or A^2/Hz). The equivalent total input noise spectrum is
+		obtained by dividing the total output noise spectrum by the power gain
+		from the input source to the output (vector ``gain``).
 
-		The spectrum is obtained from the *resIndex*-th plot.
+		Partial noise spectra (*name* given) are available only as output
+		referred spectra.
 		"""
+		if reference not in ('input', 'output'):
+			raise PyOpusError("Bad noise reference.")
+
 		if name is None:
 			if reference=='input':
 				spec=(
-					self.vector('onoise', resIndex=resIndex) /
-					self.vector('gain', resIndex=resIndex)
+					self.vector('onoise') /
+					self.vector('gain')
 				)
-			elif reference=='output':
-				spec=self.vector('onoise', resIndex=resIndex)
 			else:
-				raise PyOpusError("Bad noise reference.")
+				spec=self.vector('onoise')
 		else:
 			if reference=='input':
-				A=self.vector('gain', resIndex=resIndex)
-			elif reference=='output':
-				A=1.0
-			else:
-				raise PyOpusError("Bad noise reference.")
+				raise PyOpusError("Input referred partial noise spectra are not available.")
 
 			if contrib is None:
-				spec=self.vector("n("+str(name)+")", resIndex=resIndex)/A
+				spec=self.vector("n("+str(name)+")")
 			else:
-				spec=self.vector("n("+str(name)+","+str(contrib)+")", resIndex=resIndex)/A
+				spec=self.vector("n("+str(name)+","+str(contrib)+")")
 
 		return spec
 
@@ -1150,4 +1303,6 @@ class VacaskSimulationResults(SimulationResults):
 			'i': self.i,
 			'p': self.p,
 			'ns': self.ns,
+			'sweepPointCount': self.sweepPointCount, 
+			'sweepPoint': self.sweepPoint, 
 		}

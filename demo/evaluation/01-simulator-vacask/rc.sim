@@ -1,0 +1,25 @@
+// Step excited RC circuit, VACASK
+//   r1 = 1kOhm, c1 = 1uF (nominal)
+//   Input step 0 -> 1V at t=1ms
+
+// Any include or lib that is set from PyOPUS (specified in problem definition)
+// must not be specified here.
+
+// Any parameter that is set from PyOPUS (specified in problem definition)
+// must not be specified here.
+
+// Devices and their masters
+load "resistor.osdi"
+load "capacitor.osdi"
+model resistor resistor
+model capacitor capacitor
+model vsource vsource
+
+// Test topology
+// Literal values so that they can be swept
+v1 (in 0) vsource type="pulse" val0=0 val1=1 delay=1m rise=1u
+r1 (in out) resistor r=1k
+c1 (out 0) capacitor c=1u
+
+// This file is included in the main simulator input file.
+// Do not add a control block - it is added by PyOPUS to the main input file.

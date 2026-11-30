@@ -1,0 +1,22 @@
+// NMOS characteristic measurement, 0.18u, VACASK
+
+// Any include or lib that is set from PyOPUS (specified in problem definition)
+// must not be specified here.
+
+// Any parameter that is set from PyOPUS (specified in problem definition)
+// must not be specified here.
+//   w, l     ... channel width and length
+
+// Masters
+model vsource vsource
+
+// Include files - fixed
+include "mosmm.inc"
+
+// Test topology
+vgs (g 0) vsource dc=0
+vds (d 0) vsource dc=0
+xmn1 (d g 0 0) submodn w=w l=l
+
+// This file is included in the main simulator input file.
+// Do not add a control block - it is added by PyOPUS to the main input file.
