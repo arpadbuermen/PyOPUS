@@ -924,6 +924,12 @@ class Vacask(Simulator):
 		Returns an object of the class :class:`VacaskSimulationResults`.
 		If the run failed or the results file cannot be read the ``None``
 		is returned.
+
+		The sweep depth of the job (the third member of the tuple returned
+		by the analysis generator, recorded by :meth:`writeFile`) is passed
+		to the :class:`VacaskSimulationResults` constructor. It determines
+		how the results are split into sweep points. If the input file for
+		the job was not written by this object the sweep depth is 0.
 		"""
 		if runOK is None:
 			runOK=self.lastRunStatus
@@ -1033,7 +1039,31 @@ class VacaskSimulationResults(SimulationResults):
 	"""
 	Objects of this class hold VACASK simulation results.
 
-	VACASK raw files hold only one result (one plot). 
+	*rawData* is the list of plots returned by
+	:func:`~pyopus.simulator.rawfile.raw_read`. VACASK raw files hold
+	only one result (one plot) so only the first plot is used.
+
+	*params* and *variables* are the parameters and Python variables of
+	the job that produced the results. *results* is passed to the
+	:class:`~pyopus.simulator.base.SimulationResults` constructor.
+
+	*sweepDepth* is the number of outer sweeps whose sweep points are
+	split into separate results. The first *sweepDepth* vectors in the
+	raw file are the sweep variables (outermost first). A new sweep point
+	starts wherever the value of any of these vectors changes. The default
+	scale is the vector that follows the sweep variables. If *sweepDepth*
+	is 0 the whole result is one sweep point and the default scale is the
+	first vector in the raw file.
+
+	By default all accessor methods return the data of all sweep points.
+	:meth:`sweepPoint` returns a shallow copy of the results object
+	restricted to a single sweep point. The copy shares the raw data with
+	the original object. Calling :meth:`sweepPoint` on such a copy raises
+	an error.
+
+	The values of the sweep variables are returned by :meth:`sweepVars`.
+	For results of small-signal analyses (e.g. AC, noise) these values are
+	complex because all vectors in the raw file are complex.
 	"""
 
 	def __init__(self, rawData, params={}, variables={}, results={}, sweepDepth=0):
@@ -1094,23 +1124,44 @@ class VacaskSimulationResults(SimulationResults):
 
 	def sweepPointCount(self):
 		"""
-		Return the number of sweep points. 
+		Return the number of sweep points.
+
+		Returns 0 if there are no results or if the object was obtained
+		with :meth:`sweepPoint` (i.e. it already holds a single sweep
+		point).
 		"""
 		return len(self.i1) if self.i1 is not None else 0
 
 	def sweepVars(self):
 		"""
-		Return sweep variables in a dictionary. 
+		Return the values of sweep variables in a dictionary. Keys are
+		sweep names, ordered from the outermost to the innermost sweep.
+
+		For the full results object the values are arrays with one entry
+		per sweep point. For an object obtained with :meth:`sweepPoint`
+		the values are scalars belonging to that sweep point.
+
+		For results of small-signal analyses (e.g. AC, noise) the values
+		are complex. If *sweepDepth* is 0 the dictionary is empty.
 		"""
 		return self.sweepVars_
 	
 	def sweepPoint(self, index=0):
 		"""
-		Return simulation results for a single sweep point 
-		by returning a shallow copy with corresponding index range. 
+		Return simulation results for the sweep point with given *index*
+		(0 to :meth:`sweepPointCount`-1).
 
-		Further sweepPoint() calls on the returned object 
-		result in an error. 
+		The returned object is a shallow copy of this object. It shares
+		the raw data with this object, but all its accessor methods
+		return only the part of the vectors that belongs to the selected
+		sweep point. Its :meth:`sweepVars` method returns the values of
+		the sweep variables for that sweep point.
+
+		If *sweepDepth* is 0 there is one sweep point holding the whole
+		result.
+
+		Raises an error if there are no results or if this object was
+		itself obtained with :meth:`sweepPoint`.
 		"""
 		if self.i1 is None:
 			raise PyOpusError("No sweep points found.")
@@ -1292,6 +1343,32 @@ class VacaskSimulationResults(SimulationResults):
 		"""
 		Returns a dictionary of available driver functions for
 		accessing simulation results.
+
+		They are used for measurement evaluation in
+		:class:`~pyopus.evaluator.performance.PerformanceEvaluator` objects
+		where they appear as a part of the environment for evaluating the
+		measures. The following functions (dictionary key names) are
+		available:
+
+		* ``ipath`` - a reference to the :func:`ipath` function for
+		  constructing object paths in hierarchical designs
+		* ``scaleName`` - the :meth:`scaleName` method
+		* ``scale`` - the :meth:`scale` method
+		* ``vectorNames`` - the :meth:`vectorNames` method
+		* ``vector`` - the :meth:`vector` method
+		* ``v`` - the :meth:`v` method
+		* ``i`` - the :meth:`i` method
+		* ``p`` - the :meth:`p` method
+		* ``ns`` - the :meth:`ns` method
+		* ``sweepPointCount`` - the :meth:`sweepPointCount` method
+		* ``sweepPoint`` - the :meth:`sweepPoint` method. The returned
+		  object provides the same methods (e.g. ``sweepPoint(k).v('out')``)
+		  restricted to the *k*-th sweep point.
+		* ``sweepVars`` - the :meth:`sweepVars` method
+
+		The functions apply to the whole result (all sweep points) if this
+		object was not obtained with :meth:`sweepPoint`. Otherwise they apply
+		to the sweep point held by this object.
 		"""
 		return {
 			'ipath': ipath,
@@ -1304,5 +1381,6 @@ class VacaskSimulationResults(SimulationResults):
 			'p': self.p,
 			'ns': self.ns,
 			'sweepPointCount': self.sweepPointCount, 
-			'sweepPoint': self.sweepPoint, 
+			'sweepPoint': self.sweepPoint,
+			'sweepVars': self.sweepVars,
 		}
