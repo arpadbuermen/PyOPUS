@@ -21,6 +21,18 @@ belonging to individual job groups.
 
 Every job produces one raw file holding one plot. See
 :mod:`pyopus.simulator.rawfile` module for the details on the result files.
+
+The analysis command of a job is a Python expression that evaluates to a
+tuple (*sweeps*, *analysis*, *sweepDepth*). *sweeps* is a list of VACASK
+sweep directives (outermost first) that are written in front of the
+analysis, *analysis* is the analysis specification, and *sweepDepth* is
+the number of outer sweeps whose sweep points are split into separate
+results. Swept analyses are built with ``an()`` (:func:`an_general`) and
+``sweep()`` (:func:`an_sweep`). Sweep points are accessed with the
+:meth:`~VacaskSimulationResults.sweepPointCount`,
+:meth:`~VacaskSimulationResults.sweepPoint`, and
+:meth:`~VacaskSimulationResults.sweepVars` methods of
+:class:`VacaskSimulationResults`.
 """
 
 import subprocess
@@ -335,7 +347,7 @@ def an_op():
 def an_dc(start, stop, sweep, points, name, parameter, index=None):
 	"""
 	Generates the VACASK simulator command that invokes the operating point
-	sweep (DC) analysis. *start* and *stop* give the intial and the final value
+	sweep (DC) analysis. *start* and *stop* give the initial and the final value
 	of the swept parameter.
 
 	*sweep* can be one of
@@ -350,6 +362,10 @@ def an_dc(start, stop, sweep, points, name, parameter, index=None):
 	*name* is ``None`` and *parameter* is ``'temperature'`` the circuit
 	temperature is swept. VACASK does not support vector parameters so
 	*index* must not be given.
+
+	VACASK cannot sweep an instance parameter that is bound to an
+	expression. The swept parameter must be given a literal value in the
+	netlist (e.g. ``dc=0``).
 
 	The swept values are stored in vector ``dcsweep``.
 
@@ -384,6 +400,10 @@ def an_tf(src, outp=None, outn=None, outcur=None):
 	*outp* and *outn*. If *outcur* is given the current flowing through the
 	instance with that name (``outcur:flow(br)``) is considered to be the
 	output.
+
+	The transfer functions are small-signal DC transfer functions
+	evaluated at the operating point which VACASK computes before the
+	analysis.
 
 	The results are stored in vectors ``tf(src)``, ``zin(src)``, and
 	``yin(src)``.
@@ -440,7 +460,7 @@ def an_noise(start, stop, sweep, points, input, outp=None, outn=None, outcur=Non
 	"""
 	Generates the VACASK simulator command that invokes the small signal
 	noise analysis. The range of the frequency sweep is given by *start* and
-	*stop*. sweep* is one of
+	*stop*. *sweep* is one of
 
 	* ``'lin'`` - linear sweep with the number of points given by *points*
 	* ``'dec'`` - logarithmic sweep with points per decade
@@ -457,6 +477,14 @@ def an_noise(start, stop, sweep, points, input, outp=None, outn=None, outcur=Non
 	name (``outcur:flow(br)``) is considered to be the output.
 	*ptsSum* is ignored.
 
+	VACASK computes only output referred noise spectra: the total
+	(vector ``onoise``) and the partial spectra of instances
+	(``n(inst)``) and their contributions (``n(inst,contrib)``). The
+	power gain from *input* to the output is stored in vector ``gain``.
+	Input referred spectra (total and partial) are obtained by dividing
+	the output referred spectra by ``gain`` (see
+	:meth:`VacaskSimulationResults.ns`).
+
 	Equivalent of VACASK
 	``analysis name noise out=... in="input" from=start to=stop mode="sweep" points=points``
 	simulator command.
@@ -470,6 +498,10 @@ def an_sweep(name, args={}):
 	Keys of *args* are sweep parameter names. Values are converted to
 	VACASK values (strings are quoted, lists and arrays become vectors,
 	tuples become lists).
+
+	VACASK cannot sweep an instance parameter that is bound to an
+	expression. A parameter swept with ``instance=...`` and
+	``parameter=...`` must be given a literal value in the netlist.
 
 	Equivalent of VACASK ``sweep name arg1=value1 arg2=value2 ...``
 	statement. The result can be passed as a member of the *sweeps* list
@@ -521,12 +553,16 @@ class Vacask(Simulator):
 	binary is not found there it is assumed to be in the current working
 	directory.
 
-	*args* apecifies a list of additional arguments passed to the simulator
+	*args* specifies a list of additional arguments passed to the simulator
 	binary at startup.
 
 	If *debug* is greater than 0 debug messages are printed at the standard
 	output. If it is above 1 a part of the simulator output is also printed.
 	If *debug* is above 2 full simulator output is printed.
+
+	*timeout* is the maximal time in seconds a simulator run (one job group)
+	may take. If it is exceeded the simulator is killed and the run is
+	reported as failed. ``None`` (default) means no limit.
 
 	The save directives from the simulator job description are evaluated in an
 	environment where the following objects are available:
@@ -557,6 +593,26 @@ class Vacask(Simulator):
 	  method. The parameters values given in the job description take
 	  precedence over the values passed to the :meth:`setInputParameters`
 	  method.
+
+	Values of simulator options (``options`` entry of the job
+	description) and parameters (``params`` entry and the values passed
+	to :meth:`setInputParameters`) are converted to VACASK syntax:
+
+	* ``bool`` becomes ``1`` or ``0``
+	* integers and reals are converted with :func:`str`
+	* strings are double quoted
+	* lists and NumPy arrays become vectors (``[...]``)
+	* tuples become lists (``{...}``)
+
+	The same rules apply to the values in the *args* dictionaries of
+	:func:`an_general` and :func:`an_sweep`.
+
+	For every job group one simulator input file is generated. It
+	includes the circuit definitions, followed by a control block with
+	one section per job. Every section clears the settings of the
+	previous job, sets the simulator options, circuit variables, and save
+	directives, and runs the job's analysis. See :meth:`writeFile` for
+	details.
 	"""
 	def __init__(self, binary=None, args=[], debug=0, timeout=None):
 		Simulator.__init__(self, binary, args, debug)
@@ -678,7 +734,7 @@ class Vacask(Simulator):
 		"""
 		Returns the VACASK analysis name for the *j*-th job.
 
-		The name is ``simulatorID.job_j.jobName``.
+		The name is ``simulatorID.jobj.jobName``.
 		"""
 		return self.simulatorID+".job"+str(j)+"."+self.jobList[j]['name']
 
@@ -692,17 +748,18 @@ class Vacask(Simulator):
 		"""
 		Prepares the simulator input file for running the *i*-th job group.
 
-		The file is named ``simulatorID.group_i.sim`` where *i* is the index
+		The file is named ``simulatorID.groupi.sim`` where *i* is the index
 		of the job group.
 
-		All output files with simulation results are .raw files in binary
-		format.
-
 		System description modules are converted to ``include`` directives.
+		They are followed by a ``control`` block holding the commands for
+		all jobs in the job group.
 
 		Every job starts with a ``clear`` command that clears save
 		directives, circuit variables, and simulator options set by the
-		previous job.
+		previous job. Next the ``rawfile="binary"`` and ``strictoutput=2``
+		simulator options are set. Consequently all output files with
+		simulation results are .raw files in binary format.
 
 		Simulator options are set with the ``options`` simulator command.
 		Values are converted to VACASK syntax (booleans to 0/1, strings are
@@ -721,10 +778,14 @@ class Vacask(Simulator):
 
 		Every analysis command is evaluated in its corresponding environment
 		taking into account the parameter values passed to the
-		:meth:`setInputParameters` method.
+		:meth:`setInputParameters` method. The resulting sweep statements
+		are written in front of the ``analysis`` command. The sweep depth
+		is stored for :meth:`readResults`.
 
-		The analysis results are stored in a file named after the analysis
-		(see :meth:`_analysisName`) with the ``.raw`` extension.
+		The analysis is named by :meth:`_analysisName`. The name is quoted
+		if it is not a valid VACASK identifier. The analysis results are
+		stored in a file named after the analysis with the ``.raw``
+		extension.
 
 		The function returns the name of the simulator input file it generated.
 		"""
@@ -928,8 +989,11 @@ class Vacask(Simulator):
 		The sweep depth of the job (the third member of the tuple returned
 		by the analysis generator, recorded by :meth:`writeFile`) is passed
 		to the :class:`VacaskSimulationResults` constructor. It determines
-		how the results are split into sweep points. If the input file for
-		the job was not written by this object the sweep depth is 0.
+		how the results are split into sweep points. If :meth:`writeFile`
+		was not yet called for the job group containing the job (e.g.
+		results of an earlier run are read with a new simulator object)
+		the sweep depth is unknown and 0 is used, i.e. the whole result
+		is treated as a single sweep point.
 		"""
 		if runOK is None:
 			runOK=self.lastRunStatus
@@ -1028,13 +1092,6 @@ class Vacask(Simulator):
 
 		return seq
 
-# Single plot per raw file
-# Set sweep depth at construction
-# Build sweep boundaries at construction. 
-# Default index range is full. 
-# sweepPoint() returns results object with boundatries set to given sweep point. 
-# Further calls to sweepPoint() on the returned object return an error. 
-# sweepVars() returns the dictionary of swept parameter values for given sweep point. 
 class VacaskSimulationResults(SimulationResults):
 	"""
 	Objects of this class hold VACASK simulation results.
@@ -1117,7 +1174,7 @@ class VacaskSimulationResults(SimulationResults):
 			self.range1=0
 			self.range2=len(vecs[names[0]])
 
-			# Collect sweep varibale values, keep sweep ordering
+			# Collect sweep variable values, keep sweep ordering
 			for ii in range(sweepDepth):
 				name=names[ii]
 				self.sweepVars_[name]=vecs[name][self.i1]
@@ -1310,32 +1367,23 @@ class VacaskSimulationResults(SimulationResults):
 		on the value of *reference*).
 
 		Partial and total noise spectra are returned as squared noise
-		(in V^2/Hz or A^2/Hz). The equivalent total input noise spectrum is
-		obtained by dividing the total output noise spectrum by the power gain
-		from the input source to the output (vector ``gain``).
-
-		Partial noise spectra (*name* given) are available only as output
-		referred spectra.
+		(in V^2/Hz or A^2/Hz). VACASK computes only output referred spectra.
+		Input referred spectra (total and partial) are obtained by dividing
+		the output referred spectra by the power gain from the input source
+		to the output (vector ``gain``).
 		"""
 		if reference not in ('input', 'output'):
 			raise PyOpusError("Bad noise reference.")
 
 		if name is None:
-			if reference=='input':
-				spec=(
-					self.vector('onoise') /
-					self.vector('gain')
-				)
-			else:
-				spec=self.vector('onoise')
+			spec=self.vector('onoise')
+		elif contrib is None:
+			spec=self.vector("n("+str(name)+")")
 		else:
-			if reference=='input':
-				raise PyOpusError("Input referred partial noise spectra are not available.")
+			spec=self.vector("n("+str(name)+","+str(contrib)+")")
 
-			if contrib is None:
-				spec=self.vector("n("+str(name)+")")
-			else:
-				spec=self.vector("n("+str(name)+","+str(contrib)+")")
+		if reference=='input':
+			spec=spec/self.vector('gain')
 
 		return spec
 
