@@ -1,0 +1,1072 @@
+{
+  "plots": {
+    "plotlist": [
+      [
+        "DC",
+        {
+          "axes": [
+            [
+              "Response",
+              {
+                "xlo": "-0.01",
+                "yspan": "1",
+                "xlabel": "inp-inn [V]",
+                "xhi": "0.01",
+                "title": "",
+                "aspect": false,
+                "xspan": "1",
+                "ypos": "0",
+                "ygrid": true,
+                "ylo": "",
+                "traces": [
+                  [
+                    "out",
+                    {
+                      "scale": "v('inp','inn')",
+                      "analyses": [
+                        [
+                          "dc"
+                        ]
+                      ],
+                      "expression": "v('out')"
+                    }
+                  ]
+                ],
+                "type": "lin",
+                "ylabel": "out [V]",
+                "xgrid": true,
+                "yhi": "",
+                "xpos": "0"
+              }
+            ],
+            [
+              "Gain",
+              {
+                "xlo": "",
+                "yspan": "1",
+                "xlabel": "out [V]",
+                "xhi": "",
+                "title": "",
+                "aspect": false,
+                "xspan": "1",
+                "ypos": "1",
+                "ygrid": true,
+                "ylo": "",
+                "traces": [
+                  [
+                    "gain",
+                    {
+                      "scale": "v('out')",
+                      "analyses": [
+                        [
+                          "dc"
+                        ]
+                      ],
+                      "expression": "m.dYdX(v('out'),v('inp','inn'))"
+                    }
+                  ]
+                ],
+                "type": "lin",
+                "ylabel": "Differential gain",
+                "xgrid": true,
+                "yhi": "",
+                "xpos": "0"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "AC",
+        {
+          "axes": [
+            [
+              "Gain",
+              {
+                "xlo": "",
+                "yspan": "1",
+                "xlabel": "f [kHz]",
+                "xhi": "",
+                "title": "",
+                "aspect": false,
+                "xspan": "1",
+                "ypos": "0",
+                "ygrid": true,
+                "ylo": "",
+                "traces": [
+                  [
+                    "gain",
+                    {
+                      "scale": "scale()/1e3",
+                      "analyses": [
+                        [
+                          "ac"
+                        ]
+                      ],
+                      "expression": "m.ACmag(m.ACtf(v('out'), v('inp', 'inn')))"
+                    }
+                  ]
+                ],
+                "type": "xlog",
+                "ylabel": "Gain [dB]",
+                "xgrid": true,
+                "yhi": "",
+                "xpos": "0"
+              }
+            ],
+            [
+              "Phase",
+              {
+                "xlo": "",
+                "yspan": "1",
+                "xlabel": "f [kHz]",
+                "xhi": "",
+                "title": "",
+                "aspect": false,
+                "xspan": "1",
+                "ypos": "1",
+                "ygrid": true,
+                "ylo": "",
+                "traces": [
+                  [
+                    "phase",
+                    {
+                      "scale": "scale()/1e3",
+                      "analyses": [
+                        [
+                          "ac"
+                        ]
+                      ],
+                      "expression": "m.ACphase(m.ACtf(v('out'), v('inp', 'inn')))"
+                    }
+                  ]
+                ],
+                "type": "xlog",
+                "ylabel": "Phase [deg]",
+                "xgrid": true,
+                "yhi": "",
+                "xpos": "0"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "CMRR",
+        {
+          "axes": [
+            [
+              "CMRR",
+              {
+                "xlo": "",
+                "yspan": "1",
+                "xlabel": "f [kHz]",
+                "xhi": "",
+                "title": "",
+                "aspect": false,
+                "xspan": "1",
+                "ypos": "0",
+                "ygrid": true,
+                "ylo": "",
+                "traces": [
+                  [
+                    "cmrr",
+                    {
+                      "scale": "ac.scale()/1e3",
+                      "analyses": [
+                        [
+                          "ac"
+                        ],
+                        [
+                          "accom"
+                        ]
+                      ],
+                      "expression": "m.ACmag(ac.v('out')/ac.v('inp','inn'))-m.ACmag(accom.v('out'))"
+                    }
+                  ]
+                ],
+                "type": "xlog",
+                "ylabel": "CMRR [dB]",
+                "xgrid": true,
+                "yhi": "",
+                "xpos": "0"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "PSRR_Vdd",
+        {
+          "axes": [
+            [
+              "PSRR",
+              {
+                "xlo": "",
+                "yspan": "1",
+                "xlabel": "f [kHz]",
+                "xhi": "",
+                "title": "",
+                "aspect": false,
+                "xspan": "1",
+                "ypos": "0",
+                "ygrid": true,
+                "ylo": "",
+                "traces": [
+                  [
+                    "psrr",
+                    {
+                      "scale": "ac.scale()/1e3",
+                      "analyses": [
+                        [
+                          "ac"
+                        ],
+                        [
+                          "acvdd"
+                        ]
+                      ],
+                      "expression": "m.ACmag(ac.v('out')/ac.v('inp','inn'))-m.ACmag(acvdd.v('out'))"
+                    }
+                  ]
+                ],
+                "type": "xlog",
+                "ylabel": "PSRR_Vdd [dB]",
+                "xgrid": true,
+                "yhi": "",
+                "xpos": "0"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "PSRR_Vss",
+        {
+          "axes": [
+            [
+              "PSRR",
+              {
+                "xlo": "",
+                "yspan": "1",
+                "xlabel": "f [kHz]",
+                "xhi": "",
+                "title": "",
+                "aspect": false,
+                "xspan": "1",
+                "ypos": "0",
+                "ygrid": true,
+                "ylo": "",
+                "traces": [
+                  [
+                    "psrr",
+                    {
+                      "scale": "ac.scale()/1e3",
+                      "analyses": [
+                        [
+                          "ac"
+                        ],
+                        [
+                          "acvss"
+                        ]
+                      ],
+                      "expression": "m.ACmag(ac.v('out')/ac.v('inp','inn'))-m.ACmag(acvss.v('out'))"
+                    }
+                  ]
+                ],
+                "type": "xlog",
+                "ylabel": "PSRR_Vss [dB]",
+                "xgrid": true,
+                "yhi": "",
+                "xpos": "0"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "Noise",
+        {
+          "axes": [
+            [
+              "output",
+              {
+                "xlo": "",
+                "yspan": "1",
+                "xlabel": "f [kHz]",
+                "xhi": "",
+                "title": "",
+                "aspect": false,
+                "xspan": "1",
+                "ypos": "0",
+                "ygrid": true,
+                "ylo": "",
+                "traces": [
+                  [
+                    "noise",
+                    {
+                      "scale": "scale()/1e3",
+                      "analyses": [
+                        [
+                          "noise"
+                        ]
+                      ],
+                      "expression": "ns('output')"
+                    }
+                  ]
+                ],
+                "type": "log",
+                "ylabel": "Output noise [V^2/Hz]",
+                "xgrid": true,
+                "yhi": "",
+                "xpos": "0"
+              }
+            ],
+            [
+              "input",
+              {
+                "xlo": "",
+                "yspan": "1",
+                "xlabel": "f [kHz]",
+                "xhi": "",
+                "title": "",
+                "aspect": false,
+                "xspan": "1",
+                "ypos": "1",
+                "ygrid": true,
+                "ylo": "",
+                "traces": [
+                  [
+                    "noise",
+                    {
+                      "scale": "scale()/1e3",
+                      "analyses": [
+                        [
+                          "noise"
+                        ]
+                      ],
+                      "expression": "ns('input')"
+                    }
+                  ]
+                ],
+                "type": "log",
+                "ylabel": "Equivalent input noise [V^2/Hz]",
+                "xgrid": true,
+                "yhi": "",
+                "xpos": "0"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "Rise",
+        {
+          "axes": [
+            [
+              "Input",
+              {
+                "xlo": "19.9",
+                "yspan": "1",
+                "xlabel": "time [us]",
+                "xhi": "20.5",
+                "title": "",
+                "aspect": false,
+                "xspan": "1",
+                "ypos": "0",
+                "ygrid": true,
+                "ylo": "",
+                "traces": [
+                  [
+                    "in",
+                    {
+                      "scale": "scale()/1e-6",
+                      "analyses": [
+                        [
+                          "tran"
+                        ]
+                      ],
+                      "expression": "v('in')"
+                    }
+                  ]
+                ],
+                "type": "lin",
+                "ylabel": "in [V]",
+                "xgrid": true,
+                "yhi": "",
+                "xpos": "0"
+              }
+            ],
+            [
+              "Output",
+              {
+                "xlo": "19.9",
+                "yspan": "1",
+                "xlabel": "time [us]",
+                "xhi": "20.5",
+                "title": "",
+                "aspect": false,
+                "xspan": "1",
+                "ypos": "1",
+                "ygrid": true,
+                "ylo": "",
+                "traces": [
+                  [
+                    "out",
+                    {
+                      "scale": "scale()/1e-6",
+                      "analyses": [
+                        [
+                          "tran"
+                        ]
+                      ],
+                      "expression": "v('out')"
+                    }
+                  ]
+                ],
+                "type": "lin",
+                "ylabel": "out [V]",
+                "xgrid": true,
+                "yhi": "",
+                "xpos": "0"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "Fall",
+        {
+          "axes": [
+            [
+              "Input",
+              {
+                "xlo": "9.9",
+                "yspan": "1",
+                "xlabel": "time [us]",
+                "xhi": "10.5",
+                "title": "",
+                "aspect": false,
+                "xspan": "1",
+                "ypos": "0",
+                "ygrid": true,
+                "ylo": "",
+                "traces": [
+                  [
+                    "in",
+                    {
+                      "scale": "scale()/1e-6",
+                      "analyses": [
+                        [
+                          "tran"
+                        ]
+                      ],
+                      "expression": "v('in')"
+                    }
+                  ]
+                ],
+                "type": "lin",
+                "ylabel": "in [V]",
+                "xgrid": true,
+                "yhi": "",
+                "xpos": "0"
+              }
+            ],
+            [
+              "Output",
+              {
+                "xlo": "9.9",
+                "yspan": "1",
+                "xlabel": "time [us]",
+                "xhi": "10.5",
+                "title": "",
+                "aspect": false,
+                "xspan": "1",
+                "ypos": "1",
+                "ygrid": true,
+                "ylo": "",
+                "traces": [
+                  [
+                    "out",
+                    {
+                      "scale": "scale()/1e-6",
+                      "analyses": [
+                        [
+                          "tran"
+                        ]
+                      ],
+                      "expression": "v('out')"
+                    }
+                  ]
+                ],
+                "type": "lin",
+                "ylabel": "out [V]",
+                "xgrid": true,
+                "yhi": "",
+                "xpos": "0"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "Slew_rise",
+        {
+          "axes": [
+            [
+              "Input",
+              {
+                "xlo": "19.9",
+                "yspan": "1",
+                "xlabel": "time [us]",
+                "xhi": "20.5",
+                "title": "",
+                "aspect": false,
+                "xspan": "1",
+                "ypos": "0",
+                "ygrid": true,
+                "ylo": "",
+                "traces": [
+                  [
+                    "in",
+                    {
+                      "scale": "scale()/1e-6",
+                      "analyses": [
+                        [
+                          "translew"
+                        ]
+                      ],
+                      "expression": "v('in')"
+                    }
+                  ]
+                ],
+                "type": "lin",
+                "ylabel": "in [V]",
+                "xgrid": true,
+                "yhi": "",
+                "xpos": "0"
+              }
+            ],
+            [
+              "Output",
+              {
+                "xlo": "19.9",
+                "yspan": "1",
+                "xlabel": "time [us]",
+                "xhi": "20.5",
+                "title": "",
+                "aspect": false,
+                "xspan": "1",
+                "ypos": "1",
+                "ygrid": true,
+                "ylo": "",
+                "traces": [
+                  [
+                    "out",
+                    {
+                      "scale": "scale()/1e-6",
+                      "analyses": [
+                        [
+                          "translew"
+                        ]
+                      ],
+                      "expression": "v('out')"
+                    }
+                  ]
+                ],
+                "type": "lin",
+                "ylabel": "out [V]",
+                "xgrid": true,
+                "yhi": "",
+                "xpos": "0"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "Slew_fall",
+        {
+          "axes": [
+            [
+              "Input",
+              {
+                "xlo": "9.9",
+                "yspan": "1",
+                "xlabel": "time [us]",
+                "xhi": "10.5",
+                "title": "",
+                "aspect": false,
+                "xspan": "1",
+                "ypos": "0",
+                "ygrid": true,
+                "ylo": "",
+                "traces": [
+                  [
+                    "in",
+                    {
+                      "scale": "scale()/1e-6",
+                      "analyses": [
+                        [
+                          "translew"
+                        ]
+                      ],
+                      "expression": "v('in')"
+                    }
+                  ]
+                ],
+                "type": "lin",
+                "ylabel": "in [V]",
+                "xgrid": true,
+                "yhi": "",
+                "xpos": "0"
+              }
+            ],
+            [
+              "Output",
+              {
+                "xlo": "9.9",
+                "yspan": "1",
+                "xlabel": "time [us]",
+                "xhi": "10.5",
+                "title": "",
+                "aspect": false,
+                "xspan": "1",
+                "ypos": "1",
+                "ygrid": true,
+                "ylo": "",
+                "traces": [
+                  [
+                    "out",
+                    {
+                      "scale": "scale()/1e-6",
+                      "analyses": [
+                        [
+                          "translew"
+                        ]
+                      ],
+                      "expression": "v('out')"
+                    }
+                  ]
+                ],
+                "type": "lin",
+                "ylabel": "out [V]",
+                "xgrid": true,
+                "yhi": "",
+                "xpos": "0"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ]
+    ],
+    "styles": [
+      [
+        ".*",
+        ".*",
+        ".*",
+        ".*",
+        "#C00000",
+        "solid",
+        "1",
+        "",
+        "6"
+      ],
+      [
+        ".*",
+        ".*",
+        ".*",
+        "^nominal",
+        "#00C000",
+        "solid",
+        "1",
+        "",
+        "6"
+      ]
+    ]
+  },
+  "measures": [
+    [
+      "isup",
+      {
+        "upper": "0.001",
+        "analysis": "op",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "isup=-i('vdd1')"
+      }
+    ],
+    [
+      "out_op",
+      {
+        "upper": "0.0125",
+        "analysis": "op",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "-0.0125",
+        "expression": "v('out')"
+      }
+    ],
+    [
+      "vgs_drv",
+      {
+        "upper": "",
+        "analysis": "op",
+        "norm": "",
+        "depends": [],
+        "components": "#mosList",
+        "vector": true,
+        "lower": "0",
+        "expression": "res=[]\n# Loop over all MOS instances in mosList\nfor inst, inner in zip(mosList, mosInner):\n\t# Generate full name for MOS instance\n\tfullName=ipath(inst, 'x1', inner)\n\t# Extract vgs and vth from results\n\tvgs=p(fullName, 'vgs')\n\tvth=p(fullName, 'vth')\n\t# Compute difference and append to results list\n\tdiff=(vgs-vth).item()\n\tres.append(diff)\n\t# Uncomment to print a debug message during evaluation\n\t# m.debug(f\"{fullName}: vgs={vgs.item():f} vth={vth.item():f}\")\n# Return NumPy array\n__result=np.array(res)"
+      }
+    ],
+    [
+      "vds_drv",
+      {
+        "upper": "",
+        "analysis": "op",
+        "norm": "",
+        "depends": [],
+        "components": "#mosList",
+        "vector": true,
+        "lower": "0",
+        "expression": "res=[]\n# Loop over all MOS instances in mosList\nfor inst, inner in zip(mosList, mosInner):\n\t# Generate full name for MOS instance\n\tfullName=ipath(inst, 'x1', inner)\n\t# Extract vds and vdss (drain saturation voltage) from results\n\tvds=p(fullName, 'vds')\n\tvdss=p(fullName, 'vdss')\n\t# Compute difference and append to results list\n\tdiff=(vds-vdss).item()\n\tres.append(diff)\n# Return NumPy array\n__result=np.array(res)"
+      }
+    ],
+    [
+      "swing",
+      {
+        "upper": "",
+        "analysis": "dc",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "0.7",
+        "expression": "m.DCswingAtGain(v('out'), v('inp', 'inn'), 0.5, 'out')"
+      }
+    ],
+    [
+      "gain",
+      {
+        "upper": "",
+        "analysis": "ac",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "60",
+        "expression": "ndx=m.IatXval(np.abs(scale()), 10.0)[0]\n__result=m.XatI(m.ACmag(m.ACtf(v('out'), v('inp', 'inn'))), ndx)"
+      }
+    ],
+    [
+      "gain_com",
+      {
+        "upper": "",
+        "analysis": "accom",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "ndx=m.IatXval(np.abs(scale()), 10.0)[0]\n__result=m.XatI(m.ACmag(m.ACtf(v('out'), 1.0)), ndx)"
+      }
+    ],
+    [
+      "gain_vdd",
+      {
+        "upper": "",
+        "analysis": "acvdd",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "ndx=m.IatXval(np.abs(scale()), 10.0)[0]\n__result=m.XatI(m.ACmag(m.ACtf(v('out'), 1.0)), ndx)"
+      }
+    ],
+    [
+      "gain_vss",
+      {
+        "upper": "",
+        "analysis": "acvss",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "ndx=m.IatXval(np.abs(scale()), 10.0)[0]\n__result=m.XatI(m.ACmag(m.ACtf(v('out'), 1.0)), ndx)"
+      }
+    ],
+    [
+      "ugbw",
+      {
+        "upper": "",
+        "analysis": "ac",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "1e+07",
+        "expression": "m.ACugbw(m.ACtf(v('out'), v('inp', 'inn')), scale())"
+      }
+    ],
+    [
+      "pm",
+      {
+        "upper": "",
+        "analysis": "ac",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "50",
+        "expression": "m.ACphaseMargin(m.ACtf(v('out'), v('inp', 'inn')))"
+      }
+    ],
+    [
+      "ph_slope",
+      {
+        "upper": "0",
+        "analysis": "ac",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "# Transfer function\ntf=m.ACtf(v('out'), v('inp', 'inn'))\n# Phase slope in deg/dec\nslope=m.dYdX(m.ACphase(tf), np.log10(scale()))\n# Look only at points where gain>0dB\nmask=m.ACmag(tf)>0\n# Max slope in region defined by mask\n__result=(slope*mask).max()"
+      }
+    ],
+    [
+      "overshdn",
+      {
+        "upper": "0.15",
+        "analysis": "tran",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.Tundershoot(v('out'), scale(), t1=param['tstart'], t2=(param['pw']+param['tstart']+param['tr']))"
+      }
+    ],
+    [
+      "overshup",
+      {
+        "upper": "0.15",
+        "analysis": "tran",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.Tovershoot(v('out'), scale(), t1=(param['pw']+param['tstart']+param['tr']))"
+      }
+    ],
+    [
+      "tsetdn",
+      {
+        "upper": "1e-06",
+        "analysis": "tran",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.TsettlingTime(v('out'), scale(), t1=param['tstart'], t2=(param['pw']+param['tstart']+param['tr']))"
+      }
+    ],
+    [
+      "tsetup",
+      {
+        "upper": "1e-06",
+        "analysis": "tran",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.TsettlingTime(v('out'), scale(), t1=(param['pw']+param['tstart'])+param['tr'])"
+      }
+    ],
+    [
+      "slewdn",
+      {
+        "upper": "",
+        "analysis": "translew",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "2e+06",
+        "expression": "m.TslewRate('falling', v('out'), scale(), t1=param['tstart'], t2=(param['pw']+param['tstart']+param['tr']))"
+      }
+    ],
+    [
+      "slewup",
+      {
+        "upper": "",
+        "analysis": "translew",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "2e+06",
+        "expression": "m.TslewRate('rising', v('out'), scale(), t1=(param['pw']+param['tstart']+param['tr']))"
+      }
+    ],
+    [
+      "cmrr",
+      {
+        "upper": "",
+        "analysis": "blank",
+        "norm": "",
+        "depends": [
+          [
+            "gain"
+          ],
+          [
+            "gain_com"
+          ]
+        ],
+        "components": "",
+        "vector": false,
+        "lower": "60",
+        "expression": "result['gain'][cornerName]-result['gain_com'][cornerName]"
+      }
+    ],
+    [
+      "psrr_vdd",
+      {
+        "upper": "",
+        "analysis": "blank",
+        "norm": "",
+        "depends": [
+          [
+            "gain"
+          ],
+          [
+            "gain_vdd"
+          ]
+        ],
+        "components": "",
+        "vector": false,
+        "lower": "60",
+        "expression": "result['gain'][cornerName]-result['gain_vdd'][cornerName]"
+      }
+    ],
+    [
+      "psrr_vss",
+      {
+        "upper": "",
+        "analysis": "blank",
+        "norm": "",
+        "depends": [
+          [
+            "gain"
+          ],
+          [
+            "gain_vss"
+          ]
+        ],
+        "components": "",
+        "vector": false,
+        "lower": "60",
+        "expression": "result['gain'][cornerName]-result['gain_vss'][cornerName]"
+      }
+    ],
+    [
+      "onoise1k",
+      {
+        "upper": "",
+        "analysis": "noise",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.XatI(ns('output'), m.IatXval(scale(), 1e3)[0])"
+      }
+    ],
+    [
+      "inoise1k",
+      {
+        "upper": "",
+        "analysis": "noise",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.XatI(ns('input'), m.IatXval(scale(), 1e3)[0])"
+      }
+    ],
+    [
+      "in1kmn2id",
+      {
+        "upper": "",
+        "analysis": "noise",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.XatI(ns('input', ipath('xmn2', 'x1', 'nsg13_lv_nmos'), 'idid'), m.IatXval(scale(), 1e3)[0])"
+      }
+    ],
+    [
+      "in1kmn2fl",
+      {
+        "upper": "",
+        "analysis": "noise",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.XatI(ns('input', ipath('xmn2', 'x1', 'nsg13_lv_nmos'), 'flicker'), m.IatXval(scale(), 1e3)[0])"
+      }
+    ],
+    [
+      "in1kmn2",
+      {
+        "upper": "",
+        "analysis": "noise",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.XatI(ns('input', ipath('xmn2', 'x1', 'nsg13_lv_nmos')), m.IatXval(scale(), 1e3)[0])"
+      }
+    ],
+    [
+      "area",
+      {
+        "upper": "9e-09",
+        "analysis": "blank",
+        "norm": "100e-12",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "(param['mirr_w']*param['mirr_m']+param['mirr_wo']*param['mirr_mo'])*param['mirr_l']+param['mirr_wd']*param['mirr_md']*param['mirr_ld']+param['out_w']*param['out_m']*param['out_l']+param['load_w']*param['load_m']*param['load_l']*2+param['diff_w']*param['diff_m']*param['diff_l']*2+param['r_out']/1e3*12e-12+param['c_out']/1e-12*100e-12"
+      }
+    ]
+  ],
+  "version": "1.1"
+}

@@ -1,0 +1,2264 @@
+{
+  "variables": [
+    [
+      "mosList",
+      "xmn1 xmn2 xmn3 xmn4 xmn5 xmp1 xmp2 xmp3"
+    ],
+    [
+      "isNmos",
+      "#[1, 1, 1, 1, 1, 0, 0, 0]"
+    ],
+    [
+      "mosInner",
+      "#[ 'nsg13_lv_nmos' ]*5 + [ 'nsg13_lv_pmos' ]*3"
+    ]
+  ],
+  "files": [
+    [
+      "miller.inc",
+      {
+        "external": true,
+        "content": ""
+      }
+    ],
+    [
+      "topdc.inc",
+      {
+        "external": true,
+        "content": ""
+      }
+    ],
+    [
+      "toprr.inc",
+      {
+        "external": true,
+        "content": ""
+      }
+    ],
+    [
+      ".vacaskrc.toml",
+      {
+        "external": true,
+        "content": ""
+      }
+    ]
+  ],
+  "analyses": [
+    [
+      "op",
+      {
+        "head": "vacask",
+        "options": [],
+        "command": "op()",
+        "saves": [
+          [
+            "default",
+            ""
+          ],
+          [
+            "devvar",
+            "#[ ipath(inst, 'x1', inner) for inst, inner in zip(mosList, mosInner) ];#['vgs', 'vth', 'vds', 'vdss']"
+          ]
+        ],
+        "params": [
+          [
+            "rin",
+            "1e+06"
+          ],
+          [
+            "rfb",
+            "1e+06"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tb"
+          ]
+        ]
+      }
+    ],
+    [
+      "dc",
+      {
+        "head": "vacask",
+        "options": [],
+        "command": "dc(-1.2, 1.2, 'lin', 100, 'vin1', 'dc')",
+        "saves": [],
+        "params": [
+          [
+            "rin",
+            "1e+06"
+          ],
+          [
+            "rfb",
+            "1e+06"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tb"
+          ]
+        ]
+      }
+    ],
+    [
+      "ac",
+      {
+        "head": "vacask",
+        "options": [],
+        "command": "ac(1, 1e12, 'dec', 10)",
+        "saves": [],
+        "params": [
+          [
+            "rin",
+            "1e+06"
+          ],
+          [
+            "rfb",
+            "1e+06"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tb"
+          ]
+        ]
+      }
+    ],
+    [
+      "accom",
+      {
+        "head": "vacask",
+        "options": [],
+        "command": "ac(1, 1e9, 'dec', 10)",
+        "saves": [],
+        "params": [
+          [
+            "rfb",
+            "1e+09"
+          ],
+          [
+            "cin",
+            "1"
+          ],
+          [
+            "accom",
+            "1"
+          ],
+          [
+            "acvdd",
+            "0"
+          ],
+          [
+            "acvss",
+            "0"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tbrr"
+          ]
+        ]
+      }
+    ],
+    [
+      "acvdd",
+      {
+        "head": "vacask",
+        "options": [],
+        "command": "ac(1, 1e9, 'dec', 10)",
+        "saves": [],
+        "params": [
+          [
+            "rfb",
+            "1e+09"
+          ],
+          [
+            "cin",
+            "1"
+          ],
+          [
+            "accom",
+            "0"
+          ],
+          [
+            "acvdd",
+            "1"
+          ],
+          [
+            "acvss",
+            "0"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tbrr"
+          ]
+        ]
+      }
+    ],
+    [
+      "acvss",
+      {
+        "head": "vacask",
+        "options": [],
+        "command": "ac(1, 1e9, 'dec', 10)",
+        "saves": [],
+        "params": [
+          [
+            "rfb",
+            "1e+09"
+          ],
+          [
+            "cin",
+            "1"
+          ],
+          [
+            "accom",
+            "0"
+          ],
+          [
+            "acvdd",
+            "0"
+          ],
+          [
+            "acvss",
+            "1"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tbrr"
+          ]
+        ]
+      }
+    ],
+    [
+      "noise",
+      {
+        "head": "vacask",
+        "options": [],
+        "command": "noise(1, 1e12, 'dec', 10, 'vin1', 'out')",
+        "saves": [
+          [
+            "default",
+            ""
+          ],
+          [
+            "expression",
+            "[\"nc('\"+ipath('xmn2', 'x1', 'nsg13_lv_nmos')+\"')\"]"
+          ]
+        ],
+        "params": [
+          [
+            "rin",
+            "1e+06"
+          ],
+          [
+            "rfb",
+            "1e+06"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tb"
+          ]
+        ]
+      }
+    ],
+    [
+      "tran",
+      {
+        "head": "vacask",
+        "options": [
+          [
+            "reltol",
+            "0.0001"
+          ]
+        ],
+        "command": "tran(param['tr']*1, param['tstart']+param['pw']*2)",
+        "saves": [],
+        "params": [
+          [
+            "rin",
+            "1e+06"
+          ],
+          [
+            "rfb",
+            "1e+06"
+          ],
+          [
+            "vintype",
+            "pulse"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tb"
+          ]
+        ]
+      }
+    ],
+    [
+      "translew",
+      {
+        "head": "vacask",
+        "options": [
+          [
+            "reltol",
+            "0.0001"
+          ]
+        ],
+        "command": "tran(param['tr']*1, param['tstart']+param['pw']*2)",
+        "saves": [],
+        "params": [
+          [
+            "rin",
+            "1e+06"
+          ],
+          [
+            "rfb",
+            "1e+06"
+          ],
+          [
+            "lev1",
+            "-0.4"
+          ],
+          [
+            "lev2",
+            "0.4"
+          ],
+          [
+            "vintype",
+            "pulse"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tb"
+          ]
+        ]
+      }
+    ],
+    [
+      "blank",
+      {
+        "head": "vacask",
+        "options": [],
+        "command": "",
+        "saves": [],
+        "params": [],
+        "modules": []
+      }
+    ]
+  ],
+  "designpar": [
+    [
+      "mirr_w",
+      "5e-06",
+      "1.5e-07",
+      "1e-05"
+    ],
+    [
+      "mirr_wd",
+      "5e-06",
+      "1.5e-07",
+      "1e-05"
+    ],
+    [
+      "mirr_wo",
+      "5e-06",
+      "1.5e-07",
+      "1e-05"
+    ],
+    [
+      "mirr_l",
+      "1e-06",
+      "1.3e-07",
+      "4e-06"
+    ],
+    [
+      "mirr_ld",
+      "1e-06",
+      "1.3e-07",
+      "4e-06"
+    ],
+    [
+      "out_w",
+      "1.53e-06",
+      "1.5e-07",
+      "1e-05"
+    ],
+    [
+      "out_l",
+      "5e-07",
+      "1.3e-07",
+      "4e-06"
+    ],
+    [
+      "load_w",
+      "5e-06",
+      "1.5e-07",
+      "1e-05"
+    ],
+    [
+      "load_l",
+      "1e-06",
+      "1.3e-07",
+      "4e-06"
+    ],
+    [
+      "diff_w",
+      "5e-06",
+      "1.5e-07",
+      "1e-05"
+    ],
+    [
+      "diff_l",
+      "5e-07",
+      "1.3e-07",
+      "4e-06"
+    ],
+    [
+      "c_out",
+      "2e-12",
+      "1e-15",
+      "5e-11"
+    ],
+    [
+      "r_out",
+      "5000",
+      "1",
+      "200000"
+    ]
+  ],
+  "oppar": [
+    [
+      "vdd",
+      "1.2",
+      "1.08",
+      "1.32"
+    ],
+    [
+      "temperature",
+      "25",
+      "0",
+      "100"
+    ]
+  ],
+  "measures": [
+    [
+      "isup",
+      {
+        "upper": "0.001",
+        "analysis": "op",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "isup=-i('vdd1')"
+      }
+    ],
+    [
+      "out_op",
+      {
+        "upper": "0.0125",
+        "analysis": "op",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "-0.0125",
+        "expression": "v('out')"
+      }
+    ],
+    [
+      "vgs_drv",
+      {
+        "upper": "",
+        "analysis": "op",
+        "norm": "",
+        "depends": [],
+        "components": "#mosList",
+        "vector": true,
+        "lower": "0",
+        "expression": "res=[]\n# Loop over all MOS instances in mosList\nfor inst, inner in zip(mosList, mosInner):\n\t# Generate full name for MOS instance\n\tfullName=ipath(inst, 'x1', inner)\n\t# Extract vgs and vth from results\n\tvgs=p(fullName, 'vgs')\n\tvth=p(fullName, 'vth')\n\t# Compute difference and append to results list\n\tdiff=(vgs-vth).item()\n\tres.append(diff)\n\t# Uncomment to print a debug message during evaluation\n\t# m.debug(f\"{fullName}: vgs={vgs.item():f} vth={vth.item():f}\")\n# Return NumPy array\n__result=np.array(res)"
+      }
+    ],
+    [
+      "vds_drv",
+      {
+        "upper": "",
+        "analysis": "op",
+        "norm": "",
+        "depends": [],
+        "components": "#mosList",
+        "vector": true,
+        "lower": "0",
+        "expression": "res=[]\n# Loop over all MOS instances in mosList\nfor inst, inner in zip(mosList, mosInner):\n\t# Generate full name for MOS instance\n\tfullName=ipath(inst, 'x1', inner)\n\t# Extract vds and vdss (drain saturation voltage) from results\n\tvds=p(fullName, 'vds')\n\tvdss=p(fullName, 'vdss')\n\t# Compute difference and append to results list\n\tdiff=(vds-vdss).item()\n\tres.append(diff)\n# Return NumPy array\n__result=np.array(res)"
+      }
+    ],
+    [
+      "swing",
+      {
+        "upper": "",
+        "analysis": "dc",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "0.7",
+        "expression": "m.DCswingAtGain(v('out'), v('inp', 'inn'), 0.5, 'out')"
+      }
+    ],
+    [
+      "gain",
+      {
+        "upper": "",
+        "analysis": "ac",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "60",
+        "expression": "ndx=m.IatXval(np.abs(scale()), 10.0)[0]\n__result=m.XatI(m.ACmag(m.ACtf(v('out'), v('inp', 'inn'))), ndx)"
+      }
+    ],
+    [
+      "gain_com",
+      {
+        "upper": "",
+        "analysis": "accom",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "ndx=m.IatXval(np.abs(scale()), 10.0)[0]\n__result=m.XatI(m.ACmag(m.ACtf(v('out'), 1.0)), ndx)"
+      }
+    ],
+    [
+      "gain_vdd",
+      {
+        "upper": "",
+        "analysis": "acvdd",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "ndx=m.IatXval(np.abs(scale()), 10.0)[0]\n__result=m.XatI(m.ACmag(m.ACtf(v('out'), 1.0)), ndx)"
+      }
+    ],
+    [
+      "gain_vss",
+      {
+        "upper": "",
+        "analysis": "acvss",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "ndx=m.IatXval(np.abs(scale()), 10.0)[0]\n__result=m.XatI(m.ACmag(m.ACtf(v('out'), 1.0)), ndx)"
+      }
+    ],
+    [
+      "ugbw",
+      {
+        "upper": "",
+        "analysis": "ac",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "1e+07",
+        "expression": "m.ACugbw(m.ACtf(v('out'), v('inp', 'inn')), scale())"
+      }
+    ],
+    [
+      "pm",
+      {
+        "upper": "",
+        "analysis": "ac",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "50",
+        "expression": "m.ACphaseMargin(m.ACtf(v('out'), v('inp', 'inn')))"
+      }
+    ],
+    [
+      "ph_slope",
+      {
+        "upper": "0",
+        "analysis": "ac",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "# Transfer function\ntf=m.ACtf(v('out'), v('inp', 'inn'))\n# Phase slope in deg/dec\nslope=m.dYdX(m.ACphase(tf), np.log10(scale()))\n# Look only at points where gain>0dB\nmask=m.ACmag(tf)>0\n# Max slope in region defined by mask\n__result=(slope*mask).max()"
+      }
+    ],
+    [
+      "overshdn",
+      {
+        "upper": "0.15",
+        "analysis": "tran",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.Tundershoot(v('out'), scale(), t1=param['tstart'], t2=(param['pw']+param['tstart']+param['tr']))"
+      }
+    ],
+    [
+      "overshup",
+      {
+        "upper": "0.15",
+        "analysis": "tran",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.Tovershoot(v('out'), scale(), t1=(param['pw']+param['tstart']+param['tr']))"
+      }
+    ],
+    [
+      "tsetdn",
+      {
+        "upper": "1e-06",
+        "analysis": "tran",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.TsettlingTime(v('out'), scale(), t1=param['tstart'], t2=(param['pw']+param['tstart']+param['tr']))"
+      }
+    ],
+    [
+      "tsetup",
+      {
+        "upper": "1e-06",
+        "analysis": "tran",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.TsettlingTime(v('out'), scale(), t1=(param['pw']+param['tstart'])+param['tr'])"
+      }
+    ],
+    [
+      "slewdn",
+      {
+        "upper": "",
+        "analysis": "translew",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "2e+06",
+        "expression": "m.TslewRate('falling', v('out'), scale(), t1=param['tstart'], t2=(param['pw']+param['tstart']+param['tr']))"
+      }
+    ],
+    [
+      "slewup",
+      {
+        "upper": "",
+        "analysis": "translew",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "2e+06",
+        "expression": "m.TslewRate('rising', v('out'), scale(), t1=(param['pw']+param['tstart']+param['tr']))"
+      }
+    ],
+    [
+      "cmrr",
+      {
+        "upper": "",
+        "analysis": "blank",
+        "norm": "",
+        "depends": [
+          [
+            "gain"
+          ],
+          [
+            "gain_com"
+          ]
+        ],
+        "components": "",
+        "vector": false,
+        "lower": "60",
+        "expression": "result['gain'][cornerName]-result['gain_com'][cornerName]"
+      }
+    ],
+    [
+      "psrr_vdd",
+      {
+        "upper": "",
+        "analysis": "blank",
+        "norm": "",
+        "depends": [
+          [
+            "gain"
+          ],
+          [
+            "gain_vdd"
+          ]
+        ],
+        "components": "",
+        "vector": false,
+        "lower": "60",
+        "expression": "result['gain'][cornerName]-result['gain_vdd'][cornerName]"
+      }
+    ],
+    [
+      "psrr_vss",
+      {
+        "upper": "",
+        "analysis": "blank",
+        "norm": "",
+        "depends": [
+          [
+            "gain"
+          ],
+          [
+            "gain_vss"
+          ]
+        ],
+        "components": "",
+        "vector": false,
+        "lower": "60",
+        "expression": "result['gain'][cornerName]-result['gain_vss'][cornerName]"
+      }
+    ],
+    [
+      "onoise1k",
+      {
+        "upper": "",
+        "analysis": "noise",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.XatI(ns('output'), m.IatXval(scale(), 1e3)[0])"
+      }
+    ],
+    [
+      "inoise1k",
+      {
+        "upper": "",
+        "analysis": "noise",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.XatI(ns('input'), m.IatXval(scale(), 1e3)[0])"
+      }
+    ],
+    [
+      "in1kmn2id",
+      {
+        "upper": "",
+        "analysis": "noise",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.XatI(ns('input', ipath('xmn2', 'x1', 'nsg13_lv_nmos'), 'idid'), m.IatXval(scale(), 1e3)[0])"
+      }
+    ],
+    [
+      "in1kmn2fl",
+      {
+        "upper": "",
+        "analysis": "noise",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.XatI(ns('input', ipath('xmn2', 'x1', 'nsg13_lv_nmos'), 'flicker'), m.IatXval(scale(), 1e3)[0])"
+      }
+    ],
+    [
+      "in1kmn2",
+      {
+        "upper": "",
+        "analysis": "noise",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.XatI(ns('input', ipath('xmn2', 'x1', 'nsg13_lv_nmos')), m.IatXval(scale(), 1e3)[0])"
+      }
+    ],
+    [
+      "area",
+      {
+        "upper": "9e-09",
+        "analysis": "blank",
+        "norm": "100e-12",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "(param['mirr_w']*param['mirr_m']+param['mirr_wo']*param['mirr_mo'])*param['mirr_l']+param['mirr_wd']*param['mirr_md']*param['mirr_ld']+param['out_w']*param['out_m']*param['out_l']+param['load_w']*param['load_m']*param['load_l']*2+param['diff_w']*param['diff_m']*param['diff_l']*2+param['r_out']/1e3*12e-12+param['c_out']/1e-12*100e-12"
+      }
+    ]
+  ],
+  "heads": [
+    [
+      "vacask",
+      {
+        "simulator": "Vacask",
+        "moddefs": [
+          [
+            "def",
+            "miller.inc",
+            ""
+          ],
+          [
+            "tb",
+            "topdc.inc",
+            ""
+          ],
+          [
+            "tbrr",
+            "toprr.inc",
+            ""
+          ],
+          [
+            "tt",
+            "cornerMOSlv.lib",
+            "mos_tt"
+          ],
+          [
+            "ss",
+            "cornerMOSlv.lib",
+            "mos_ss"
+          ],
+          [
+            "ff",
+            "cornerMOSlv.lib",
+            "mos_ff"
+          ],
+          [
+            "sf",
+            "cornerMOSlv.lib",
+            "mos_sf"
+          ],
+          [
+            "fs",
+            "cornerMOSlv.lib",
+            "mos_fs"
+          ]
+        ],
+        "settings": [],
+        "params": [
+          [
+            "ibias",
+            "5e-05"
+          ],
+          [
+            "lev1",
+            "-0.2"
+          ],
+          [
+            "lev2",
+            "0.2"
+          ],
+          [
+            "tstart",
+            "1e-05"
+          ],
+          [
+            "tr",
+            "1e-09"
+          ],
+          [
+            "tf",
+            "1e-09"
+          ],
+          [
+            "pw",
+            "1e-05"
+          ],
+          [
+            "rload",
+            "1e+08"
+          ],
+          [
+            "cload",
+            "1e-12"
+          ],
+          [
+            "mirr_m",
+            "2"
+          ],
+          [
+            "mirr_md",
+            "4"
+          ],
+          [
+            "mirr_mo",
+            "4"
+          ],
+          [
+            "out_m",
+            "8"
+          ],
+          [
+            "load_m",
+            "2"
+          ],
+          [
+            "diff_m",
+            "2"
+          ],
+          [
+            "vintype",
+            "dc"
+          ]
+        ],
+        "options": [
+          [
+            "tran_method",
+            "trap"
+          ]
+        ]
+      }
+    ]
+  ],
+  "statpar": [],
+  "tasks": [
+    [
+      "evaluate",
+      {
+        "mpi": {
+          "vmdebug": "0",
+          "cosdebug": "0",
+          "persistent": true,
+          "mirror": true,
+          "processors": ""
+        },
+        "output": {
+          "savewaveforms": "verification",
+          "keepfiles": false,
+          "saveallresults": false,
+          "taskdebug": "1",
+          "evaluatordebug": "0",
+          "aggregatordebug": "0",
+          "optimizerdebug": "0",
+          "simulatordebug": "0"
+        },
+        "requirements": [],
+        "designpar": [
+          [
+            "mirr_w",
+            "9.809125647393752e-06",
+            "",
+            ""
+          ],
+          [
+            "mirr_wd",
+            "2.09204750968124e-07",
+            "",
+            ""
+          ],
+          [
+            "mirr_wo",
+            "3.2972814707484994e-06",
+            "",
+            ""
+          ],
+          [
+            "mirr_l",
+            "3.4338341532743677e-06",
+            "",
+            ""
+          ],
+          [
+            "mirr_ld",
+            "1.5296246101676927e-06",
+            "",
+            ""
+          ],
+          [
+            "out_w",
+            "2.9192336080807594e-06",
+            "",
+            ""
+          ],
+          [
+            "out_l",
+            "2.4159636267552384e-07",
+            "",
+            ""
+          ],
+          [
+            "load_w",
+            "3.97746368033844e-06",
+            "",
+            ""
+          ],
+          [
+            "load_l",
+            "2.2661057928825525e-06",
+            "",
+            ""
+          ],
+          [
+            "diff_w",
+            "2.650874583582151e-07",
+            "",
+            ""
+          ],
+          [
+            "diff_l",
+            "1.1649252201495867e-06",
+            "",
+            ""
+          ],
+          [
+            "c_out",
+            "7.750776245114669e-14",
+            "",
+            ""
+          ],
+          [
+            "r_out",
+            "25192.3994001713",
+            "",
+            ""
+          ]
+        ],
+        "settings": {
+          "aggregatorsettings": [],
+          "initialstep": "0.25",
+          "method": "noneFull",
+          "relevantcorners": true,
+          "stopsatisfied": true,
+          "forwardsolution": true,
+          "optimizersettings": [],
+          "tradeoffmultiplier": "0",
+          "failurepenalty": "1e6",
+          "maxiter": "",
+          "evaluatorsettings": [],
+          "stoptol": "1e-5"
+        },
+        "postprocessing": {
+          "measures": [],
+          "plots": []
+        },
+        "type": "cbd",
+        "corners": [
+          [
+            "nominal",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.2"
+                ],
+                [
+                  "temperature",
+                  "25"
+                ]
+              ],
+              "modules": [
+                [
+                  "tt"
+                ]
+              ]
+            }
+          ]
+        ],
+        "description": ""
+      }
+    ],
+    [
+      "nominal",
+      {
+        "mpi": {
+          "vmdebug": "0",
+          "cosdebug": "0",
+          "persistent": true,
+          "mirror": true,
+          "processors": ""
+        },
+        "output": {
+          "savewaveforms": "verification",
+          "keepfiles": false,
+          "saveallresults": false,
+          "taskdebug": "1",
+          "evaluatordebug": "0",
+          "aggregatordebug": "0",
+          "optimizerdebug": "0",
+          "simulatordebug": "0"
+        },
+        "requirements": [
+          [
+            true,
+            "isup",
+            "",
+            "0.001",
+            "",
+            ""
+          ],
+          [
+            true,
+            "out_op",
+            "-0.0125",
+            "0.0125",
+            "",
+            ""
+          ],
+          [
+            true,
+            "vgs_drv",
+            "0",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "vds_drv",
+            "0",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "swing",
+            "0.7",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "gain",
+            "60",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "gain_com",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "gain_vdd",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "gain_vss",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "ugbw",
+            "1e+07",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "pm",
+            "50",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "ph_slope",
+            "",
+            "0",
+            "",
+            ""
+          ],
+          [
+            true,
+            "overshdn",
+            "",
+            "0.15",
+            "",
+            ""
+          ],
+          [
+            true,
+            "overshup",
+            "",
+            "0.15",
+            "",
+            ""
+          ],
+          [
+            true,
+            "tsetdn",
+            "",
+            "1e-06",
+            "",
+            ""
+          ],
+          [
+            true,
+            "tsetup",
+            "",
+            "1e-06",
+            "",
+            ""
+          ],
+          [
+            true,
+            "slewdn",
+            "2e+06",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "slewup",
+            "2e+06",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "cmrr",
+            "60",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "psrr_vdd",
+            "60",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "psrr_vss",
+            "60",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "onoise1k",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "inoise1k",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "in1kmn2id",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "in1kmn2fl",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "in1kmn2",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "area",
+            "",
+            "9e-09",
+            "100e-12",
+            ""
+          ]
+        ],
+        "designpar": [
+          [
+            "mirr_w",
+            "5e-06",
+            "1.5e-07",
+            "1e-05"
+          ],
+          [
+            "mirr_wd",
+            "5e-06",
+            "1.5e-07",
+            "1e-05"
+          ],
+          [
+            "mirr_wo",
+            "5e-06",
+            "1.5e-07",
+            "1e-05"
+          ],
+          [
+            "mirr_l",
+            "1e-06",
+            "1.3e-07",
+            "4e-06"
+          ],
+          [
+            "mirr_ld",
+            "1e-06",
+            "1.3e-07",
+            "4e-06"
+          ],
+          [
+            "out_w",
+            "1.53e-06",
+            "1.5e-07",
+            "1e-05"
+          ],
+          [
+            "out_l",
+            "5e-07",
+            "1.3e-07",
+            "4e-06"
+          ],
+          [
+            "load_w",
+            "5e-06",
+            "1.5e-07",
+            "1e-05"
+          ],
+          [
+            "load_l",
+            "1e-06",
+            "1.3e-07",
+            "4e-06"
+          ],
+          [
+            "diff_w",
+            "5e-06",
+            "1.5e-07",
+            "1e-05"
+          ],
+          [
+            "diff_l",
+            "5e-07",
+            "1.3e-07",
+            "4e-06"
+          ],
+          [
+            "c_out",
+            "2e-12",
+            "1e-15",
+            "5e-11"
+          ],
+          [
+            "r_out",
+            "5000",
+            "1",
+            "200000"
+          ]
+        ],
+        "settings": {
+          "aggregatorsettings": [],
+          "initialstep": "0.25",
+          "method": "ParallelSADE",
+          "relevantcorners": true,
+          "stopsatisfied": true,
+          "forwardsolution": true,
+          "optimizersettings": [],
+          "tradeoffmultiplier": "0",
+          "failurepenalty": "1e6",
+          "maxiter": "",
+          "evaluatorsettings": [],
+          "stoptol": "1e-5"
+        },
+        "postprocessing": {
+          "measures": [],
+          "plots": []
+        },
+        "type": "cbd",
+        "corners": [
+          [
+            "nominal",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.2"
+                ],
+                [
+                  "temperature",
+                  "25"
+                ]
+              ],
+              "modules": [
+                [
+                  "tt"
+                ]
+              ]
+            }
+          ]
+        ],
+        "description": ""
+      }
+    ],
+    [
+      "corners",
+      {
+        "mpi": {
+          "vmdebug": "0",
+          "cosdebug": "0",
+          "persistent": true,
+          "mirror": true,
+          "processors": ""
+        },
+        "output": {
+          "savewaveforms": "verification",
+          "keepfiles": false,
+          "saveallresults": false,
+          "taskdebug": "1",
+          "evaluatordebug": "0",
+          "aggregatordebug": "0",
+          "optimizerdebug": "0",
+          "simulatordebug": "0"
+        },
+        "requirements": [
+          [
+            true,
+            "isup",
+            "",
+            "0.001",
+            "",
+            ""
+          ],
+          [
+            true,
+            "out_op",
+            "-0.0125",
+            "0.0125",
+            "",
+            ""
+          ],
+          [
+            true,
+            "vgs_drv",
+            "0",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "vds_drv",
+            "0",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "swing",
+            "0.7",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "gain",
+            "60",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "gain_com",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "gain_vdd",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "gain_vss",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "ugbw",
+            "1e+07",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "pm",
+            "50",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "ph_slope",
+            "",
+            "0",
+            "",
+            ""
+          ],
+          [
+            true,
+            "overshdn",
+            "",
+            "0.15",
+            "",
+            ""
+          ],
+          [
+            true,
+            "overshup",
+            "",
+            "0.15",
+            "",
+            ""
+          ],
+          [
+            true,
+            "tsetdn",
+            "",
+            "1e-06",
+            "",
+            ""
+          ],
+          [
+            true,
+            "tsetup",
+            "",
+            "1e-06",
+            "",
+            ""
+          ],
+          [
+            true,
+            "slewdn",
+            "2e+06",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "slewup",
+            "2e+06",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "cmrr",
+            "60",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "psrr_vdd",
+            "60",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "psrr_vss",
+            "60",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "onoise1k",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "inoise1k",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "in1kmn2id",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "in1kmn2fl",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "in1kmn2",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "area",
+            "",
+            "9e-09",
+            "100e-12",
+            ""
+          ]
+        ],
+        "designpar": [
+          [
+            "mirr_w",
+            "9.809125647393752e-06",
+            "1.5e-07",
+            "1e-05"
+          ],
+          [
+            "mirr_wd",
+            "2.09204750968124e-07",
+            "1.5e-07",
+            "1e-05"
+          ],
+          [
+            "mirr_wo",
+            "3.2972814707484994e-06",
+            "1.5e-07",
+            "1e-05"
+          ],
+          [
+            "mirr_l",
+            "3.4338341532743677e-06",
+            "1.3e-07",
+            "4e-06"
+          ],
+          [
+            "mirr_ld",
+            "1.5296246101676927e-06",
+            "1.3e-07",
+            "4e-06"
+          ],
+          [
+            "out_w",
+            "2.9192336080807594e-06",
+            "1.5e-07",
+            "1e-05"
+          ],
+          [
+            "out_l",
+            "2.4159636267552384e-07",
+            "1.3e-07",
+            "4e-06"
+          ],
+          [
+            "load_w",
+            "3.97746368033844e-06",
+            "1.5e-07",
+            "1e-05"
+          ],
+          [
+            "load_l",
+            "2.2661057928825525e-06",
+            "1.3e-07",
+            "4e-06"
+          ],
+          [
+            "diff_w",
+            "2.650874583582151e-07",
+            "1.5e-07",
+            "1e-05"
+          ],
+          [
+            "diff_l",
+            "1.1649252201495867e-06",
+            "1.3e-07",
+            "4e-06"
+          ],
+          [
+            "c_out",
+            "7.750776245114669e-14",
+            "1e-15",
+            "5e-11"
+          ],
+          [
+            "r_out",
+            "25192.3994001713",
+            "1",
+            "200000"
+          ]
+        ],
+        "settings": {
+          "aggregatorsettings": [],
+          "initialstep": "0.25",
+          "method": "ParallelSADE",
+          "relevantcorners": true,
+          "stopsatisfied": true,
+          "forwardsolution": true,
+          "optimizersettings": [],
+          "tradeoffmultiplier": "0",
+          "failurepenalty": "1e6",
+          "maxiter": "",
+          "evaluatorsettings": [],
+          "stoptol": "1e-5"
+        },
+        "postprocessing": {
+          "measures": [],
+          "plots": []
+        },
+        "type": "cbd",
+        "corners": [
+          [
+            "nominal",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.2"
+                ],
+                [
+                  "temperature",
+                  "25"
+                ]
+              ],
+              "modules": [
+                [
+                  "tt"
+                ]
+              ]
+            }
+          ],
+          [
+            "c1_ss_vl_tl",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.08"
+                ],
+                [
+                  "temperature",
+                  "0"
+                ]
+              ],
+              "modules": [
+                [
+                  "ss"
+                ]
+              ]
+            }
+          ],
+          [
+            "c2_ss_vl_th",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.08"
+                ],
+                [
+                  "temperature",
+                  "100"
+                ]
+              ],
+              "modules": [
+                [
+                  "ss"
+                ]
+              ]
+            }
+          ],
+          [
+            "c3_ss_vh_tl",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.32"
+                ],
+                [
+                  "temperature",
+                  "0"
+                ]
+              ],
+              "modules": [
+                [
+                  "ss"
+                ]
+              ]
+            }
+          ],
+          [
+            "c4_ss_vh_th",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.32"
+                ],
+                [
+                  "temperature",
+                  "100"
+                ]
+              ],
+              "modules": [
+                [
+                  "ss"
+                ]
+              ]
+            }
+          ],
+          [
+            "c5_ff_vl_tl",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.08"
+                ],
+                [
+                  "temperature",
+                  "0"
+                ]
+              ],
+              "modules": [
+                [
+                  "ff"
+                ]
+              ]
+            }
+          ],
+          [
+            "c6_ff_vl_th",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.08"
+                ],
+                [
+                  "temperature",
+                  "100"
+                ]
+              ],
+              "modules": [
+                [
+                  "ff"
+                ]
+              ]
+            }
+          ],
+          [
+            "c7_ff_vh_tl",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.32"
+                ],
+                [
+                  "temperature",
+                  "0"
+                ]
+              ],
+              "modules": [
+                [
+                  "ff"
+                ]
+              ]
+            }
+          ],
+          [
+            "c8_ff_vh_th",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.32"
+                ],
+                [
+                  "temperature",
+                  "100"
+                ]
+              ],
+              "modules": [
+                [
+                  "ff"
+                ]
+              ]
+            }
+          ],
+          [
+            "c9_sf_vl_tl",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.08"
+                ],
+                [
+                  "temperature",
+                  "0"
+                ]
+              ],
+              "modules": [
+                [
+                  "sf"
+                ]
+              ]
+            }
+          ],
+          [
+            "c10_sf_vl_th",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.08"
+                ],
+                [
+                  "temperature",
+                  "100"
+                ]
+              ],
+              "modules": [
+                [
+                  "sf"
+                ]
+              ]
+            }
+          ],
+          [
+            "c11_sf_vh_tl",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.32"
+                ],
+                [
+                  "temperature",
+                  "0"
+                ]
+              ],
+              "modules": [
+                [
+                  "sf"
+                ]
+              ]
+            }
+          ],
+          [
+            "c12_sf_vh_th",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.32"
+                ],
+                [
+                  "temperature",
+                  "100"
+                ]
+              ],
+              "modules": [
+                [
+                  "sf"
+                ]
+              ]
+            }
+          ],
+          [
+            "c13_fs_vl_tl",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.08"
+                ],
+                [
+                  "temperature",
+                  "0"
+                ]
+              ],
+              "modules": [
+                [
+                  "fs"
+                ]
+              ]
+            }
+          ],
+          [
+            "c14_fs_vl_th",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.08"
+                ],
+                [
+                  "temperature",
+                  "100"
+                ]
+              ],
+              "modules": [
+                [
+                  "fs"
+                ]
+              ]
+            }
+          ],
+          [
+            "c15_fs_vh_tl",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.32"
+                ],
+                [
+                  "temperature",
+                  "0"
+                ]
+              ],
+              "modules": [
+                [
+                  "fs"
+                ]
+              ]
+            }
+          ],
+          [
+            "c16_fs_vh_th",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.32"
+                ],
+                [
+                  "temperature",
+                  "100"
+                ]
+              ],
+              "modules": [
+                [
+                  "fs"
+                ]
+              ]
+            }
+          ]
+        ],
+        "description": ""
+      }
+    ]
+  ],
+  "info": {
+    "version": "1.1",
+    "description": "Analyzing a Miller opamp in IHP SG13G2 and postprocessing the results, nominal and corner-based design. Requires environmental variables PDK_ROOT and PDK (set to ihp-sg13g2). "
+  }
+}
