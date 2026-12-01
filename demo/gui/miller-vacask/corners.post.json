@@ -1,0 +1,699 @@
+{
+  "measures": [],
+  "plots": {
+    "plotlist": [
+      [
+        "DC",
+        {
+          "axes": [
+            [
+              "Response",
+              {
+                "ypos": "0",
+                "ylabel": "out [V]",
+                "type": "lin",
+                "title": "",
+                "xlabel": "inp-inn [V]",
+                "xhi": "0.005",
+                "ygrid": true,
+                "xpos": "0",
+                "yspan": "1",
+                "xlo": "-0.005",
+                "aspect": false,
+                "ylo": "",
+                "xgrid": true,
+                "yhi": "",
+                "traces": [
+                  [
+                    "out",
+                    {
+                      "scale": "v('inp','inn')",
+                      "analyses": [
+                        [
+                          "dc"
+                        ]
+                      ],
+                      "expression": "v('out')"
+                    }
+                  ]
+                ],
+                "xspan": "1"
+              }
+            ],
+            [
+              "Gain",
+              {
+                "ypos": "1",
+                "ylabel": "Differential gain",
+                "type": "lin",
+                "title": "",
+                "xlabel": "out [V]",
+                "xhi": "",
+                "xpos": "0",
+                "ygrid": true,
+                "yspan": "1",
+                "xlo": "",
+                "aspect": false,
+                "ylo": "",
+                "xgrid": true,
+                "traces": [
+                  [
+                    "gain",
+                    {
+                      "scale": "v('out')",
+                      "analyses": [
+                        [
+                          "dc"
+                        ]
+                      ],
+                      "expression": "m.dYdX(v('out'),v('inp','inn'))"
+                    }
+                  ]
+                ],
+                "yhi": "",
+                "xspan": "1"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "AC",
+        {
+          "axes": [
+            [
+              "Gain",
+              {
+                "ypos": "0",
+                "ylabel": "Gain [dB]",
+                "type": "xlog",
+                "title": "",
+                "xlabel": "f [kHz]",
+                "xhi": "",
+                "xpos": "0",
+                "ygrid": true,
+                "yspan": "1",
+                "xlo": "",
+                "aspect": false,
+                "ylo": "",
+                "xgrid": true,
+                "traces": [
+                  [
+                    "gain",
+                    {
+                      "scale": "scale()/1e3",
+                      "analyses": [
+                        [
+                          "ac"
+                        ]
+                      ],
+                      "expression": "m.ACmag(m.ACtf(v('out'), v('inp', 'inn')))"
+                    }
+                  ]
+                ],
+                "yhi": "",
+                "xspan": "1"
+              }
+            ],
+            [
+              "Phase",
+              {
+                "ypos": "1",
+                "ylabel": "Phase [deg]",
+                "type": "xlog",
+                "title": "",
+                "xlabel": "f [kHz]",
+                "xhi": "",
+                "xpos": "0",
+                "ygrid": true,
+                "yspan": "1",
+                "xlo": "",
+                "aspect": false,
+                "ylo": "",
+                "xgrid": true,
+                "traces": [
+                  [
+                    "phase",
+                    {
+                      "scale": "scale()/1e3",
+                      "analyses": [
+                        [
+                          "ac"
+                        ]
+                      ],
+                      "expression": "m.ACphase(m.ACtf(v('out'), v('inp', 'inn')))"
+                    }
+                  ]
+                ],
+                "yhi": "",
+                "xspan": "1"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "CMRR",
+        {
+          "axes": [
+            [
+              "CMRR",
+              {
+                "ypos": "0",
+                "ylabel": "CMRR [dB]",
+                "type": "xlog",
+                "title": "",
+                "xlabel": "f [kHz]",
+                "xhi": "",
+                "xpos": "0",
+                "ygrid": true,
+                "yspan": "1",
+                "xlo": "",
+                "aspect": false,
+                "ylo": "",
+                "xgrid": true,
+                "traces": [
+                  [
+                    "cmrr",
+                    {
+                      "scale": "ac.scale()/1e3",
+                      "analyses": [
+                        [
+                          "ac"
+                        ],
+                        [
+                          "accom"
+                        ]
+                      ],
+                      "expression": "m.ACmag(ac.v('out')/ac.v('inp','inn'))-m.ACmag(accom.v('out'))"
+                    }
+                  ]
+                ],
+                "yhi": "",
+                "xspan": "1"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "PSRR_Vdd",
+        {
+          "axes": [
+            [
+              "PSRR",
+              {
+                "ypos": "0",
+                "ylabel": "PSRR_Vdd [dB]",
+                "type": "xlog",
+                "title": "",
+                "xlabel": "f [kHz]",
+                "xhi": "",
+                "ygrid": true,
+                "xpos": "0",
+                "yspan": "1",
+                "xlo": "",
+                "aspect": false,
+                "ylo": "",
+                "xgrid": true,
+                "yhi": "",
+                "traces": [
+                  [
+                    "psrr",
+                    {
+                      "scale": "ac.scale()/1e3",
+                      "analyses": [
+                        [
+                          "ac"
+                        ],
+                        [
+                          "acvdd"
+                        ]
+                      ],
+                      "expression": "m.ACmag(ac.v('out')/ac.v('inp','inn'))-m.ACmag(acvdd.v('out'))"
+                    }
+                  ]
+                ],
+                "xspan": "1"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "PSRR_Vss",
+        {
+          "axes": [
+            [
+              "PSRR",
+              {
+                "ypos": "0",
+                "ylabel": "PSRR_Vss [dB]",
+                "type": "xlog",
+                "title": "",
+                "xlabel": "f [kHz]",
+                "xhi": "",
+                "xpos": "0",
+                "ygrid": true,
+                "yspan": "1",
+                "xlo": "",
+                "aspect": false,
+                "ylo": "",
+                "xgrid": true,
+                "traces": [
+                  [
+                    "psrr",
+                    {
+                      "scale": "ac.scale()/1e3",
+                      "analyses": [
+                        [
+                          "ac"
+                        ],
+                        [
+                          "acvss"
+                        ]
+                      ],
+                      "expression": "m.ACmag(ac.v('out')/ac.v('inp','inn'))-m.ACmag(acvss.v('out'))"
+                    }
+                  ]
+                ],
+                "yhi": "",
+                "xspan": "1"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "Noise",
+        {
+          "axes": [
+            [
+              "output",
+              {
+                "ypos": "0",
+                "ylabel": "Output noise [V^2/Hz]",
+                "type": "log",
+                "title": "",
+                "xlabel": "f [kHz]",
+                "xhi": "",
+                "xpos": "0",
+                "ygrid": true,
+                "yspan": "1",
+                "xlo": "",
+                "aspect": false,
+                "ylo": "",
+                "xgrid": true,
+                "traces": [
+                  [
+                    "noise",
+                    {
+                      "scale": "scale()/1e3",
+                      "analyses": [
+                        [
+                          "noise"
+                        ]
+                      ],
+                      "expression": "ns('output')"
+                    }
+                  ]
+                ],
+                "yhi": "",
+                "xspan": "1"
+              }
+            ],
+            [
+              "input",
+              {
+                "ypos": "1",
+                "ylabel": "Equivalent input noise [V^2/Hz]",
+                "type": "log",
+                "title": "",
+                "xlabel": "f [kHz]",
+                "xhi": "",
+                "ygrid": true,
+                "xpos": "0",
+                "yspan": "1",
+                "xlo": "",
+                "aspect": false,
+                "ylo": "",
+                "xgrid": true,
+                "yhi": "",
+                "traces": [
+                  [
+                    "noise",
+                    {
+                      "scale": "scale()/1e3",
+                      "analyses": [
+                        [
+                          "noise"
+                        ]
+                      ],
+                      "expression": "ns('input')"
+                    }
+                  ]
+                ],
+                "xspan": "1"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "Rise",
+        {
+          "axes": [
+            [
+              "Input",
+              {
+                "ypos": "0",
+                "ylabel": "in [V]",
+                "type": "lin",
+                "title": "",
+                "xlabel": "time [us]",
+                "xhi": "21.5",
+                "ygrid": true,
+                "xpos": "0",
+                "yspan": "1",
+                "xlo": "19.9",
+                "aspect": false,
+                "ylo": "",
+                "xgrid": true,
+                "yhi": "",
+                "traces": [
+                  [
+                    "in",
+                    {
+                      "scale": "scale()/1e-6",
+                      "analyses": [
+                        [
+                          "tran"
+                        ]
+                      ],
+                      "expression": "v('in')"
+                    }
+                  ]
+                ],
+                "xspan": "1"
+              }
+            ],
+            [
+              "Output",
+              {
+                "ypos": "1",
+                "ylabel": "out [V]",
+                "type": "lin",
+                "title": "",
+                "xlabel": "time [us]",
+                "xhi": "21.5",
+                "xpos": "0",
+                "ygrid": true,
+                "yspan": "1",
+                "xlo": "19.9",
+                "aspect": false,
+                "ylo": "",
+                "xgrid": true,
+                "traces": [
+                  [
+                    "out",
+                    {
+                      "scale": "scale()/1e-6",
+                      "analyses": [
+                        [
+                          "tran"
+                        ]
+                      ],
+                      "expression": "v('out')"
+                    }
+                  ]
+                ],
+                "yhi": "",
+                "xspan": "1"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "Fall",
+        {
+          "axes": [
+            [
+              "Input",
+              {
+                "ypos": "0",
+                "ylabel": "in [V]",
+                "type": "lin",
+                "title": "",
+                "xlabel": "time [us]",
+                "xhi": "11.5",
+                "xpos": "0",
+                "ygrid": true,
+                "yspan": "1",
+                "xlo": "9.9",
+                "aspect": false,
+                "ylo": "",
+                "xgrid": true,
+                "traces": [
+                  [
+                    "in",
+                    {
+                      "scale": "scale()/1e-6",
+                      "analyses": [
+                        [
+                          "tran"
+                        ]
+                      ],
+                      "expression": "v('in')"
+                    }
+                  ]
+                ],
+                "yhi": "",
+                "xspan": "1"
+              }
+            ],
+            [
+              "Output",
+              {
+                "ypos": "1",
+                "ylabel": "out [V]",
+                "type": "lin",
+                "title": "",
+                "xlabel": "time [us]",
+                "xhi": "11.5",
+                "ygrid": true,
+                "xpos": "0",
+                "yspan": "1",
+                "xlo": "9.9",
+                "aspect": false,
+                "ylo": "",
+                "xgrid": true,
+                "yhi": "",
+                "traces": [
+                  [
+                    "out",
+                    {
+                      "scale": "scale()/1e-6",
+                      "analyses": [
+                        [
+                          "tran"
+                        ]
+                      ],
+                      "expression": "v('out')"
+                    }
+                  ]
+                ],
+                "xspan": "1"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "Slew_rise",
+        {
+          "axes": [
+            [
+              "Input",
+              {
+                "ypos": "0",
+                "ylabel": "in [V]",
+                "type": "lin",
+                "title": "",
+                "xlabel": "time [us]",
+                "xhi": "21.5",
+                "xpos": "0",
+                "ygrid": true,
+                "yspan": "1",
+                "xlo": "19.9",
+                "aspect": false,
+                "ylo": "",
+                "xgrid": true,
+                "traces": [
+                  [
+                    "in",
+                    {
+                      "scale": "scale()/1e-6",
+                      "analyses": [
+                        [
+                          "translew"
+                        ]
+                      ],
+                      "expression": "v('in')"
+                    }
+                  ]
+                ],
+                "yhi": "",
+                "xspan": "1"
+              }
+            ],
+            [
+              "Output",
+              {
+                "ypos": "1",
+                "ylabel": "out [V]",
+                "type": "lin",
+                "title": "",
+                "xlabel": "time [us]",
+                "xhi": "21.5",
+                "ygrid": true,
+                "xpos": "0",
+                "yspan": "1",
+                "xlo": "19.9",
+                "aspect": false,
+                "ylo": "",
+                "xgrid": true,
+                "yhi": "",
+                "traces": [
+                  [
+                    "out",
+                    {
+                      "scale": "scale()/1e-6",
+                      "analyses": [
+                        [
+                          "translew"
+                        ]
+                      ],
+                      "expression": "v('out')"
+                    }
+                  ]
+                ],
+                "xspan": "1"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ],
+      [
+        "Slew_fall",
+        {
+          "axes": [
+            [
+              "Input",
+              {
+                "ypos": "0",
+                "ylabel": "in [V]",
+                "type": "lin",
+                "title": "",
+                "xlabel": "time [us]",
+                "xhi": "11.5",
+                "ygrid": true,
+                "xpos": "0",
+                "yspan": "1",
+                "xlo": "9.9",
+                "aspect": false,
+                "ylo": "",
+                "xgrid": true,
+                "yhi": "",
+                "traces": [
+                  [
+                    "in",
+                    {
+                      "scale": "scale()/1e-6",
+                      "analyses": [
+                        [
+                          "translew"
+                        ]
+                      ],
+                      "expression": "v('in')"
+                    }
+                  ]
+                ],
+                "xspan": "1"
+              }
+            ],
+            [
+              "Output",
+              {
+                "ypos": "1",
+                "ylabel": "out [V]",
+                "type": "lin",
+                "title": "",
+                "xlabel": "time [us]",
+                "xhi": "11.5",
+                "xpos": "0",
+                "ygrid": true,
+                "yspan": "1",
+                "xlo": "9.9",
+                "aspect": false,
+                "ylo": "",
+                "xgrid": true,
+                "traces": [
+                  [
+                    "out",
+                    {
+                      "scale": "scale()/1e-6",
+                      "analyses": [
+                        [
+                          "translew"
+                        ]
+                      ],
+                      "expression": "v('out')"
+                    }
+                  ]
+                ],
+                "yhi": "",
+                "xspan": "1"
+              }
+            ]
+          ],
+          "title": ""
+        }
+      ]
+    ],
+    "styles": [
+      [
+        ".*",
+        ".*",
+        ".*",
+        ".*",
+        "#C00000",
+        "solid",
+        "1",
+        "",
+        "6"
+      ],
+      [
+        ".*",
+        ".*",
+        ".*",
+        "^nominal",
+        "#00C000",
+        "solid",
+        "1",
+        "",
+        "6"
+      ]
+    ]
+  },
+  "version": "1.1"
+}

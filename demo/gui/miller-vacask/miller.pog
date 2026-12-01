@@ -1,0 +1,3878 @@
+{
+  "variables": [
+    [
+      "mosList",
+      "xmn1 xmn2 xmn3 xmn4 xmn5 xmp1 xmp2 xmp3"
+    ],
+    [
+      "isNmos",
+      "#[1, 1, 1, 1, 1, 0, 0, 0]"
+    ]
+  ],
+  "files": [
+    [
+      "miller.inc",
+      {
+        "external": true,
+        "content": ""
+      }
+    ],
+    [
+      "mosmm.inc",
+      {
+        "external": true,
+        "content": ""
+      }
+    ],
+    [
+      "topdc.inc",
+      {
+        "external": true,
+        "content": ""
+      }
+    ],
+    [
+      "toprr.inc",
+      {
+        "external": true,
+        "content": ""
+      }
+    ],
+    [
+      "cmos180n.lib",
+      {
+        "external": true,
+        "content": ""
+      }
+    ]
+  ],
+  "analyses": [
+    [
+      "op",
+      {
+        "head": "vacask",
+        "options": [],
+        "command": "op()",
+        "saves": [
+          [
+            "default",
+            ""
+          ],
+          [
+            "devvar",
+            "#ipath(mosList, 'x1', 'm0');#['vgs', 'vth', 'vds', 'vdsat']"
+          ]
+        ],
+        "params": [
+          [
+            "rin",
+            "1e6"
+          ],
+          [
+            "rfb",
+            "1e6"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tb"
+          ]
+        ]
+      }
+    ],
+    [
+      "dc",
+      {
+        "head": "vacask",
+        "options": [],
+        "command": "dc(-2.0, 2.0, 'lin', 100, 'vin1', 'dc')",
+        "saves": [],
+        "params": [
+          [
+            "rin",
+            "1e6"
+          ],
+          [
+            "rfb",
+            "1e6"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tb"
+          ]
+        ]
+      }
+    ],
+    [
+      "ac",
+      {
+        "head": "vacask",
+        "options": [],
+        "command": "ac(1, 1e12, 'dec', 10)",
+        "saves": [],
+        "params": [
+          [
+            "rin",
+            "1e6"
+          ],
+          [
+            "rfb",
+            "1e6"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tb"
+          ]
+        ]
+      }
+    ],
+    [
+      "accom",
+      {
+        "head": "vacask",
+        "options": [],
+        "command": "ac(1, 1e12, 'dec', 10)",
+        "saves": [],
+        "params": [
+          [
+            "rfb",
+            "1e9"
+          ],
+          [
+            "cin",
+            "1"
+          ],
+          [
+            "accom",
+            "1"
+          ],
+          [
+            "acvdd",
+            "0"
+          ],
+          [
+            "acvss",
+            "0"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tbrr"
+          ]
+        ]
+      }
+    ],
+    [
+      "acvdd",
+      {
+        "head": "vacask",
+        "options": [],
+        "command": "ac(1, 1e12, 'dec', 10)",
+        "saves": [],
+        "params": [
+          [
+            "rfb",
+            "1e9"
+          ],
+          [
+            "cin",
+            "1"
+          ],
+          [
+            "accom",
+            "0"
+          ],
+          [
+            "acvdd",
+            "1"
+          ],
+          [
+            "acvss",
+            "0"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tbrr"
+          ]
+        ]
+      }
+    ],
+    [
+      "acvss",
+      {
+        "head": "vacask",
+        "options": [],
+        "command": "ac(1, 1e12, 'dec', 10)",
+        "saves": [],
+        "params": [
+          [
+            "rfb",
+            "1e9"
+          ],
+          [
+            "cin",
+            "1"
+          ],
+          [
+            "accom",
+            "0"
+          ],
+          [
+            "acvdd",
+            "0"
+          ],
+          [
+            "acvss",
+            "1"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tbrr"
+          ]
+        ]
+      }
+    ],
+    [
+      "noise",
+      {
+        "head": "vacask",
+        "options": [],
+        "command": "noise(1, 1e12, 'dec', 10, 'vin1', 'out')",
+        "saves": [
+          [
+            "default",
+            ""
+          ],
+          [
+            "expression",
+            "[\"nc('\"+ipath('xmn2', 'x1', 'm0')+\"')\"]"
+          ]
+        ],
+        "params": [
+          [
+            "rin",
+            "1e6"
+          ],
+          [
+            "rfb",
+            "1e6"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tb"
+          ]
+        ]
+      }
+    ],
+    [
+      "tran",
+      {
+        "head": "vacask",
+        "options": [
+          [
+            "reltol",
+            "1e-4"
+          ]
+        ],
+        "command": "tran(param['tr']*1, param['tstart']+param['pw']*2)",
+        "saves": [],
+        "params": [
+          [
+            "rin",
+            "1e6"
+          ],
+          [
+            "rfb",
+            "1e6"
+          ],
+          [
+            "vintype",
+            "pulse"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tb"
+          ]
+        ]
+      }
+    ],
+    [
+      "translew",
+      {
+        "head": "vacask",
+        "options": [
+          [
+            "reltol",
+            "1e-4"
+          ]
+        ],
+        "command": "tran(param['tr']*1, param['tstart']+param['pw']*2)",
+        "saves": [],
+        "params": [
+          [
+            "rin",
+            "1e6"
+          ],
+          [
+            "rfb",
+            "1e6"
+          ],
+          [
+            "lev1",
+            "-0.8"
+          ],
+          [
+            "lev2",
+            "0.8"
+          ],
+          [
+            "vintype",
+            "pulse"
+          ]
+        ],
+        "modules": [
+          [
+            "def"
+          ],
+          [
+            "tb"
+          ]
+        ]
+      }
+    ],
+    [
+      "blank",
+      {
+        "head": "vacask",
+        "options": [],
+        "command": "",
+        "saves": [],
+        "params": [],
+        "modules": []
+      }
+    ]
+  ],
+  "designpar": [
+    [
+      "mirr_w",
+      "7.46e-5",
+      "1e-6",
+      "95e-6"
+    ],
+    [
+      "mirr_wd",
+      "7.46e-5",
+      "1e-6",
+      "95e-6"
+    ],
+    [
+      "mirr_wo",
+      "7.46e-5",
+      "1e-6",
+      "95e-6"
+    ],
+    [
+      "mirr_l",
+      "5.63e-7",
+      "0.18e-6",
+      "4e-6"
+    ],
+    [
+      "mirr_ld",
+      "5.63e-7",
+      "0.18e-6",
+      "4e-6"
+    ],
+    [
+      "out_w",
+      "4.80e-5",
+      "1e-6",
+      "95e-6"
+    ],
+    [
+      "out_l",
+      "3.75e-7",
+      "0.18e-6",
+      "4e-6"
+    ],
+    [
+      "load_w",
+      "3.49e-5",
+      "1e-6",
+      "95e-6"
+    ],
+    [
+      "load_l",
+      "2.57e-6",
+      "0.18e-6",
+      "4e-6"
+    ],
+    [
+      "diff_w",
+      "7.73e-6",
+      "1e-6",
+      "95e-6"
+    ],
+    [
+      "diff_l",
+      "1.08e-6",
+      "0.18e-6",
+      "4e-6"
+    ],
+    [
+      "c_out",
+      "8.21e-12",
+      "1e-15",
+      "50e-12"
+    ],
+    [
+      "r_out",
+      "1.97e+1",
+      "1",
+      "200e3"
+    ]
+  ],
+  "oppar": [
+    [
+      "vdd",
+      "1.8",
+      "1.7",
+      "2.0"
+    ],
+    [
+      "temperature",
+      "25",
+      "0",
+      "100"
+    ]
+  ],
+  "measures": [
+    [
+      "isup",
+      {
+        "upper": "1000e-6",
+        "analysis": "op",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "isup=-i('vdd1')"
+      }
+    ],
+    [
+      "out_op",
+      {
+        "upper": "10e-3",
+        "analysis": "op",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "-10e-3",
+        "expression": "v('out')"
+      }
+    ],
+    [
+      "vgs_drv",
+      {
+        "upper": "",
+        "analysis": "op",
+        "norm": "",
+        "depends": [],
+        "components": "#mosList",
+        "vector": true,
+        "lower": "0",
+        "expression": "res=[]\n# Loop over all MOS instances in mosList\nfor inst in mosList:\n\t# Generate full name for MOS instance\n\tfullName=ipath(inst, 'x1', 'm0')\n\t# Extract vgs and vth from results\n\tvgs=p(fullName, 'vgs')\n\tvth=p(fullName, 'vth')\n\t# Compute difference and append to results list\n\tdiff=(vgs-vth).item()\n\tres.append(diff)\n\t# Uncomment to print a debug message during evaluation\n\t# m.debug(f\"{fullName}: vgs={vgs.item():f} vth={vth.item():f}\")\n# Return NumPy array\n__result=np.array(res)"
+      }
+    ],
+    [
+      "vds_drv",
+      {
+        "upper": "",
+        "analysis": "op",
+        "norm": "",
+        "depends": [],
+        "components": "#mosList",
+        "vector": true,
+        "lower": "0",
+        "expression": "res=[]\n# Loop over all MOS instances in mosList\nfor inst in mosList:\n\t# Generate full name for MOS instance\n\tfullName=ipath(inst, 'x1', 'm0')\n\t# Extract vds and vdsat from results\n\tvds=p(fullName, 'vds')\n\tvdsat=p(fullName, 'vdsat')\n\t# Compute difference and append to results list\n\tdiff=(vds-vdsat).item()\n\tres.append(diff)\n# Return NumPy array\n__result=np.array(res)"
+      }
+    ],
+    [
+      "swing",
+      {
+        "upper": "",
+        "analysis": "dc",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "1",
+        "expression": "m.DCswingAtGain(v('out'), v('inp', 'inn'), 0.5, 'out')"
+      }
+    ],
+    [
+      "gain",
+      {
+        "upper": "",
+        "analysis": "ac",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "60",
+        "expression": "ndx=m.IatXval(np.abs(scale()), 10.0)[0]\n__result=m.XatI(m.ACmag(m.ACtf(v('out'), v('inp', 'inn'))), ndx)"
+      }
+    ],
+    [
+      "gain_com",
+      {
+        "upper": "",
+        "analysis": "accom",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "ndx=m.IatXval(np.abs(scale()), 10.0)[0]\n__result=m.XatI(m.ACmag(m.ACtf(v('out'), 1.0)), ndx)"
+      }
+    ],
+    [
+      "gain_vdd",
+      {
+        "upper": "",
+        "analysis": "acvdd",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "ndx=m.IatXval(np.abs(scale()), 10.0)[0]\n__result=m.XatI(m.ACmag(m.ACtf(v('out'), 1.0)), ndx)"
+      }
+    ],
+    [
+      "gain_vss",
+      {
+        "upper": "",
+        "analysis": "acvss",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "ndx=m.IatXval(np.abs(scale()), 10.0)[0]\n__result=m.XatI(m.ACmag(m.ACtf(v('out'), 1.0)), ndx)"
+      }
+    ],
+    [
+      "bw",
+      {
+        "upper": "",
+        "analysis": "ac",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "10000",
+        "expression": "m.ACbandwidth(m.ACtf(v('out'), v('inp', 'inn')), scale())"
+      }
+    ],
+    [
+      "ugbw",
+      {
+        "upper": "",
+        "analysis": "ac",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "10e6",
+        "expression": "m.ACugbw(m.ACtf(v('out'), v('inp', 'inn')), scale())"
+      }
+    ],
+    [
+      "pm",
+      {
+        "upper": "",
+        "analysis": "ac",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "50",
+        "expression": "m.ACphaseMargin(m.ACtf(v('out'), v('inp', 'inn')))"
+      }
+    ],
+    [
+      "phase_slope",
+      {
+        "upper": "0",
+        "analysis": "ac",
+        "norm": "10",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "# Transfer function\ntf=m.ACtf(v('out'), v('inp', 'inn'))\n# Phase slope in deg/dec\nslope=m.dYdX(m.ACphase(tf), np.log10(scale()))\n# Look only at points where gain>0dB\nmask=m.ACmag(tf)>0\n# Max slope in region defined by mask\n__result=(slope*mask).max()\n"
+      }
+    ],
+    [
+      "cmrr",
+      {
+        "upper": "",
+        "analysis": "blank",
+        "norm": "",
+        "depends": [
+          [
+            "gain"
+          ],
+          [
+            "gain_com"
+          ]
+        ],
+        "components": "",
+        "vector": false,
+        "lower": "70",
+        "expression": "result['gain'][cornerName]-result['gain_com'][cornerName]"
+      }
+    ],
+    [
+      "psrr_vdd",
+      {
+        "upper": "",
+        "analysis": "blank",
+        "norm": "",
+        "depends": [
+          [
+            "gain"
+          ],
+          [
+            "gain_vdd"
+          ]
+        ],
+        "components": "",
+        "vector": false,
+        "lower": "60",
+        "expression": "result['gain'][cornerName]-result['gain_vdd'][cornerName]"
+      }
+    ],
+    [
+      "psrr_vss",
+      {
+        "upper": "",
+        "analysis": "blank",
+        "norm": "",
+        "depends": [
+          [
+            "gain"
+          ],
+          [
+            "gain_vss"
+          ]
+        ],
+        "components": "",
+        "vector": false,
+        "lower": "60",
+        "expression": "result['gain'][cornerName]-result['gain_vss'][cornerName]"
+      }
+    ],
+    [
+      "overshdn",
+      {
+        "upper": "0.1",
+        "analysis": "tran",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.Tundershoot(v('out'), scale(), t1=param['tstart'], t2=(param['pw']+param['tstart']+param['tr']))"
+      }
+    ],
+    [
+      "overshup",
+      {
+        "upper": "0.1",
+        "analysis": "tran",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.Tovershoot(v('out'), scale(), t1=(param['pw']+param['tstart']+param['tr']))"
+      }
+    ],
+    [
+      "tsetdn",
+      {
+        "upper": "1000e-9",
+        "analysis": "tran",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.TsettlingTime(v('out'), scale(), t1=param['tstart'], t2=(param['pw']+param['tstart']+param['tr']))"
+      }
+    ],
+    [
+      "tsetup",
+      {
+        "upper": "1000e-9",
+        "analysis": "tran",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.TsettlingTime(v('out'), scale(), t1=(param['pw']+param['tstart'])+param['tr'])"
+      }
+    ],
+    [
+      "slewdn",
+      {
+        "upper": "",
+        "analysis": "translew",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "2e6",
+        "expression": "m.TslewRate('falling', v('out'), scale(), t1=param['tstart'], t2=(param['pw']+param['tstart']+param['tr']))"
+      }
+    ],
+    [
+      "slewup",
+      {
+        "upper": "",
+        "analysis": "translew",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "2e6",
+        "expression": "m.TslewRate('rising', v('out'), scale(), t1=(param['pw']+param['tstart']+param['tr']))"
+      }
+    ],
+    [
+      "onoise1k",
+      {
+        "upper": "",
+        "analysis": "noise",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.XatI(ns('output'), m.IatXval(scale(), 1e3)[0])"
+      }
+    ],
+    [
+      "inoise1k",
+      {
+        "upper": "",
+        "analysis": "noise",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.XatI(ns('input'), m.IatXval(scale(), 1e3)[0])"
+      }
+    ],
+    [
+      "in1kmn2id",
+      {
+        "upper": "",
+        "analysis": "noise",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.XatI(ns('input', ipath('xmn2', 'x1', 'm0'), 'id'), m.IatXval(scale(), 1e3)[0])"
+      }
+    ],
+    [
+      "in1kmn2rd",
+      {
+        "upper": "",
+        "analysis": "noise",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.XatI(ns('input', ipath('xmn2', 'x1', 'm0'), 'rd'), m.IatXval(scale(), 1e3)[0])"
+      }
+    ],
+    [
+      "in1kmn2",
+      {
+        "upper": "",
+        "analysis": "noise",
+        "norm": "",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "m.XatI(ns('input', ipath('xmn2', 'x1', 'm0')), m.IatXval(scale(), 1e3)[0])"
+      }
+    ],
+    [
+      "area",
+      {
+        "upper": "9000e-12",
+        "analysis": "blank",
+        "norm": "100e-12",
+        "depends": [],
+        "components": "",
+        "vector": false,
+        "lower": "",
+        "expression": "(\n  (param['mirr_w']+param['mirr_wo'])*param['mirr_l']\n +param['mirr_wd']*param['mirr_ld']\n +param['out_w']*param['out_l']*(2)\n +param['load_w']*param['load_l']*(1+1)\n +param['diff_w']*param['diff_l']*(1+1)\n +param['r_out']/1e3*12e-12\n +param['c_out']/1e-12*100e-12\n)"
+      }
+    ]
+  ],
+  "heads": [
+    [
+      "vacask",
+      {
+        "simulator": "Vacask",
+        "moddefs": [
+          [
+            "def",
+            "miller.inc",
+            ""
+          ],
+          [
+            "tb",
+            "topdc.inc",
+            ""
+          ],
+          [
+            "tbrr",
+            "toprr.inc",
+            ""
+          ],
+          [
+            "tm",
+            "cmos180n.lib",
+            "tm"
+          ],
+          [
+            "wp",
+            "cmos180n.lib",
+            "wp"
+          ],
+          [
+            "ws",
+            "cmos180n.lib",
+            "ws"
+          ],
+          [
+            "wo",
+            "cmos180n.lib",
+            "wo"
+          ],
+          [
+            "wz",
+            "cmos180n.lib",
+            "wz"
+          ],
+          [
+            "mc",
+            "cmos180n.lib",
+            "wcd"
+          ]
+        ],
+        "settings": [],
+        "params": [
+          [
+            "ibias",
+            "100e-6"
+          ],
+          [
+            "lev1",
+            "-0.2"
+          ],
+          [
+            "lev2",
+            "0.2"
+          ],
+          [
+            "tstart",
+            "10000e-9"
+          ],
+          [
+            "tr",
+            "1e-9"
+          ],
+          [
+            "tf",
+            "1e-9"
+          ],
+          [
+            "pw",
+            "10000e-9"
+          ],
+          [
+            "rload",
+            "100e6"
+          ],
+          [
+            "cload",
+            "1e-12"
+          ],
+          [
+            "vintype",
+            "dc"
+          ]
+        ],
+        "options": [
+          [
+            "tran_method",
+            "trap"
+          ]
+        ]
+      }
+    ]
+  ],
+  "statpar": [
+    [
+      "mp1vt",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "mp1u0",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "mp2vt",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "mp2u0",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "mp3vt",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "mp3u0",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "mn1vt",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "mn1u0",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "mn2vt",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "mn2u0",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "mn3vt",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "mn3u0",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "mn4vt",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "mn4u0",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "mn5vt",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "mn5u0",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "gvtnmm",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "gu0nmm",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "gvtpmm",
+      "Normal(0.0,1.0)"
+    ],
+    [
+      "gu0pmm",
+      "Normal(0.0,1.0)"
+    ]
+  ],
+  "tasks": [
+    [
+      "evaluate",
+      {
+        "mpi": {
+          "vmdebug": "0",
+          "cosdebug": "0",
+          "persistent": true,
+          "mirror": true,
+          "processors": ""
+        },
+        "output": {
+          "savewaveforms": "verification",
+          "keepfiles": false,
+          "saveallresults": false,
+          "taskdebug": "1",
+          "evaluatordebug": "0",
+          "aggregatordebug": "0",
+          "optimizerdebug": "0",
+          "simulatordebug": "0"
+        },
+        "requirements": [],
+        "designpar": [
+          [
+            "mirr_w",
+            "7.4265218039144e-05",
+            "",
+            ""
+          ],
+          [
+            "mirr_wd",
+            "4.656258457594952e-05",
+            "",
+            ""
+          ],
+          [
+            "mirr_wo",
+            "4.557470194454615e-05",
+            "",
+            ""
+          ],
+          [
+            "mirr_l",
+            "1.0448731038654446e-06",
+            "",
+            ""
+          ],
+          [
+            "mirr_ld",
+            "1.5642296416442112e-06",
+            "",
+            ""
+          ],
+          [
+            "out_w",
+            "2.274205802361054e-05",
+            "",
+            ""
+          ],
+          [
+            "out_l",
+            "5.074524593084138e-07",
+            "",
+            ""
+          ],
+          [
+            "load_w",
+            "8.416284368753146e-06",
+            "",
+            ""
+          ],
+          [
+            "load_l",
+            "2.7467156903976463e-07",
+            "",
+            ""
+          ],
+          [
+            "diff_w",
+            "9.10044504193757e-05",
+            "",
+            ""
+          ],
+          [
+            "diff_l",
+            "1.962987801002768e-06",
+            "",
+            ""
+          ],
+          [
+            "c_out",
+            "4.071026755523457e-12",
+            "",
+            ""
+          ],
+          [
+            "r_out",
+            "1529.245354459235",
+            "",
+            ""
+          ]
+        ],
+        "settings": {
+          "aggregatorsettings": [],
+          "initialstep": "0.25",
+          "method": "noneFull",
+          "relevantcorners": true,
+          "stopsatisfied": true,
+          "forwardsolution": true,
+          "optimizersettings": [],
+          "tradeoffmultiplier": "0",
+          "failurepenalty": "1e6",
+          "maxiter": "",
+          "evaluatorsettings": [],
+          "stoptol": "1e-5"
+        },
+        "postprocessing": {
+          "measures": [],
+          "plots": []
+        },
+        "type": "cbd",
+        "corners": [
+          [
+            "nominal",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.8"
+                ],
+                [
+                  "temperature",
+                  "25"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "tm"
+                ]
+              ]
+            }
+          ]
+        ],
+        "description": ""
+      }
+    ],
+    [
+      "nominal",
+      {
+        "mpi": {
+          "vmdebug": "0",
+          "cosdebug": "0",
+          "persistent": true,
+          "mirror": true,
+          "processors": ""
+        },
+        "output": {
+          "savewaveforms": "verification",
+          "keepfiles": false,
+          "saveallresults": false,
+          "taskdebug": "1",
+          "evaluatordebug": "0",
+          "aggregatordebug": "0",
+          "optimizerdebug": "0",
+          "simulatordebug": "0"
+        },
+        "requirements": [
+          [
+            true,
+            "isup",
+            "",
+            "1000e-6",
+            "",
+            ""
+          ],
+          [
+            true,
+            "out_op",
+            "-10e-3",
+            "10e-3",
+            "",
+            ""
+          ],
+          [
+            true,
+            "vgs_drv",
+            "0",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "vds_drv",
+            "0",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "swing",
+            "1",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "gain",
+            "60",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "gain_com",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "gain_vdd",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "gain_vss",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "bw",
+            "10000",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "ugbw",
+            "10e6",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "pm",
+            "50",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "phase_slope",
+            "",
+            "0",
+            "10",
+            ""
+          ],
+          [
+            true,
+            "cmrr",
+            "70",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "psrr_vdd",
+            "60",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "psrr_vss",
+            "60",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "overshdn",
+            "",
+            "0.1",
+            "",
+            ""
+          ],
+          [
+            true,
+            "overshup",
+            "",
+            "0.1",
+            "",
+            ""
+          ],
+          [
+            true,
+            "tsetdn",
+            "",
+            "1000e-9",
+            "",
+            ""
+          ],
+          [
+            true,
+            "tsetup",
+            "",
+            "1000e-9",
+            "",
+            ""
+          ],
+          [
+            true,
+            "slewdn",
+            "2e6",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "slewup",
+            "2e6",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "onoise1k",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "inoise1k",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "in1kmn2id",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "in1kmn2rd",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "in1kmn2",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "area",
+            "",
+            "9000e-12",
+            "100e-12",
+            ""
+          ]
+        ],
+        "designpar": [
+          [
+            "mirr_w",
+            "7.46e-5",
+            "1e-6",
+            "95e-6"
+          ],
+          [
+            "mirr_wd",
+            "7.46e-5",
+            "1e-6",
+            "95e-6"
+          ],
+          [
+            "mirr_wo",
+            "7.46e-5",
+            "1e-6",
+            "95e-6"
+          ],
+          [
+            "mirr_l",
+            "5.63e-7",
+            "0.18e-6",
+            "4e-6"
+          ],
+          [
+            "mirr_ld",
+            "5.63e-7",
+            "0.18e-6",
+            "4e-6"
+          ],
+          [
+            "out_w",
+            "4.80e-5",
+            "1e-6",
+            "95e-6"
+          ],
+          [
+            "out_l",
+            "3.75e-7",
+            "0.18e-6",
+            "4e-6"
+          ],
+          [
+            "load_w",
+            "3.49e-5",
+            "1e-6",
+            "95e-6"
+          ],
+          [
+            "load_l",
+            "2.57e-6",
+            "0.18e-6",
+            "4e-6"
+          ],
+          [
+            "diff_w",
+            "7.73e-6",
+            "1e-6",
+            "95e-6"
+          ],
+          [
+            "diff_l",
+            "1.08e-6",
+            "0.18e-6",
+            "4e-6"
+          ],
+          [
+            "c_out",
+            "8.21e-12",
+            "1e-15",
+            "50e-12"
+          ],
+          [
+            "r_out",
+            "1.97e+1",
+            "1",
+            "200e3"
+          ]
+        ],
+        "settings": {
+          "aggregatorsettings": [],
+          "initialstep": "0.25",
+          "method": "ParallelSADE",
+          "relevantcorners": true,
+          "stopsatisfied": true,
+          "forwardsolution": true,
+          "optimizersettings": [],
+          "tradeoffmultiplier": "0",
+          "failurepenalty": "1e6",
+          "maxiter": "",
+          "evaluatorsettings": [],
+          "stoptol": "1e-5"
+        },
+        "postprocessing": {
+          "measures": [],
+          "plots": []
+        },
+        "type": "cbd",
+        "corners": [
+          [
+            "nominal",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.8"
+                ],
+                [
+                  "temperature",
+                  "25"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "tm"
+                ]
+              ]
+            }
+          ]
+        ],
+        "description": ""
+      }
+    ],
+    [
+      "corners",
+      {
+        "mpi": {
+          "vmdebug": "0",
+          "cosdebug": "0",
+          "persistent": true,
+          "mirror": true,
+          "processors": ""
+        },
+        "output": {
+          "savewaveforms": "verification",
+          "keepfiles": false,
+          "saveallresults": false,
+          "taskdebug": "1",
+          "evaluatordebug": "0",
+          "aggregatordebug": "0",
+          "optimizerdebug": "0",
+          "simulatordebug": "0"
+        },
+        "requirements": [
+          [
+            true,
+            "isup",
+            "",
+            "1000e-6",
+            "",
+            ""
+          ],
+          [
+            false,
+            "out_op",
+            "-10e-3",
+            "10e-3",
+            "",
+            ""
+          ],
+          [
+            true,
+            "vgs_drv",
+            "0",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "vds_drv",
+            "0",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "swing",
+            "1",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "gain",
+            "60",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "gain_com",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "gain_vdd",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "gain_vss",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "bw",
+            "5000",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "ugbw",
+            "5e6",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "pm",
+            "50",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "phase_slope",
+            "",
+            "0",
+            "10",
+            ""
+          ],
+          [
+            true,
+            "cmrr",
+            "60",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "psrr_vdd",
+            "60",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "psrr_vss",
+            "60",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "overshdn",
+            "",
+            "0.1",
+            "",
+            ""
+          ],
+          [
+            true,
+            "overshup",
+            "",
+            "0.1",
+            "",
+            ""
+          ],
+          [
+            true,
+            "tsetdn",
+            "",
+            "1000e-9",
+            "",
+            ""
+          ],
+          [
+            true,
+            "tsetup",
+            "",
+            "1000e-9",
+            "",
+            ""
+          ],
+          [
+            true,
+            "slewdn",
+            "2e6",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "slewup",
+            "2e6",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "onoise1k",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "inoise1k",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "in1kmn2id",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "in1kmn2rd",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            false,
+            "in1kmn2",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            true,
+            "area",
+            "",
+            "9000e-12",
+            "100e-12",
+            ""
+          ]
+        ],
+        "designpar": [
+          [
+            "mirr_w",
+            "7.46e-5",
+            "1e-6",
+            "95e-6"
+          ],
+          [
+            "mirr_wd",
+            "7.46e-5",
+            "1e-6",
+            "95e-6"
+          ],
+          [
+            "mirr_wo",
+            "7.46e-5",
+            "1e-6",
+            "95e-6"
+          ],
+          [
+            "mirr_l",
+            "5.63e-7",
+            "0.18e-6",
+            "4e-6"
+          ],
+          [
+            "mirr_ld",
+            "5.63e-7",
+            "0.18e-6",
+            "4e-6"
+          ],
+          [
+            "out_w",
+            "4.80e-5",
+            "1e-6",
+            "95e-6"
+          ],
+          [
+            "out_l",
+            "3.75e-7",
+            "0.18e-6",
+            "4e-6"
+          ],
+          [
+            "load_w",
+            "3.49e-5",
+            "1e-6",
+            "95e-6"
+          ],
+          [
+            "load_l",
+            "2.57e-6",
+            "0.18e-6",
+            "4e-6"
+          ],
+          [
+            "diff_w",
+            "7.73e-6",
+            "1e-6",
+            "95e-6"
+          ],
+          [
+            "diff_l",
+            "1.08e-6",
+            "0.18e-6",
+            "4e-6"
+          ],
+          [
+            "c_out",
+            "8.21e-12",
+            "1e-15",
+            "50e-12"
+          ],
+          [
+            "r_out",
+            "1.97e+1",
+            "1",
+            "200e3"
+          ]
+        ],
+        "settings": {
+          "aggregatorsettings": [],
+          "initialstep": "0.25",
+          "method": "ParallelSADE",
+          "relevantcorners": true,
+          "stopsatisfied": true,
+          "forwardsolution": true,
+          "optimizersettings": [],
+          "tradeoffmultiplier": "0",
+          "failurepenalty": "1e6",
+          "maxiter": "",
+          "evaluatorsettings": [],
+          "stoptol": "1e-5"
+        },
+        "postprocessing": {
+          "measures": [],
+          "plots": []
+        },
+        "type": "cbd",
+        "corners": [
+          [
+            "nominal",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.8"
+                ],
+                [
+                  "temperature",
+                  "25"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "tm"
+                ]
+              ]
+            }
+          ],
+          [
+            "c1_wo_tlo_vlo",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.7"
+                ],
+                [
+                  "temperature",
+                  "0"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "wo"
+                ]
+              ]
+            }
+          ],
+          [
+            "c2_wo_tlo_vhi",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "2.0"
+                ],
+                [
+                  "temperature",
+                  "0"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "wo"
+                ]
+              ]
+            }
+          ],
+          [
+            "c3_wo_thi_vlo",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.7"
+                ],
+                [
+                  "temperature",
+                  "100"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "wo"
+                ]
+              ]
+            }
+          ],
+          [
+            "c4_wo_thi_vhi",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "2.0"
+                ],
+                [
+                  "temperature",
+                  "100"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "wo"
+                ]
+              ]
+            }
+          ],
+          [
+            "c5_wp_tlo_vlo",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.7"
+                ],
+                [
+                  "temperature",
+                  "0"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "wp"
+                ]
+              ]
+            }
+          ],
+          [
+            "c6_wp_tlo_vhi",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "2.0"
+                ],
+                [
+                  "temperature",
+                  "0"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "wp"
+                ]
+              ]
+            }
+          ],
+          [
+            "c7_wp_thi_vlo",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.7"
+                ],
+                [
+                  "temperature",
+                  "100"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "wp"
+                ]
+              ]
+            }
+          ],
+          [
+            "c8_wp_thi_vhi",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "2.0"
+                ],
+                [
+                  "temperature",
+                  "100"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "wp"
+                ]
+              ]
+            }
+          ],
+          [
+            "c9_ws_tlo_vlo",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.7"
+                ],
+                [
+                  "temperature",
+                  "0"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "ws"
+                ]
+              ]
+            }
+          ],
+          [
+            "c10_ws_tlo_vhi",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "2.0"
+                ],
+                [
+                  "temperature",
+                  "0"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "ws"
+                ]
+              ]
+            }
+          ],
+          [
+            "c11_ws_thi_vlo",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.7"
+                ],
+                [
+                  "temperature",
+                  "100"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "ws"
+                ]
+              ]
+            }
+          ],
+          [
+            "c12_ws_thi_vhi",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "2.0"
+                ],
+                [
+                  "temperature",
+                  "100"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "ws"
+                ]
+              ]
+            }
+          ],
+          [
+            "c13_wz_tlo_vlo",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.7"
+                ],
+                [
+                  "temperature",
+                  "0"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "wz"
+                ]
+              ]
+            }
+          ],
+          [
+            "c14_wz_tlo_vhi",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "2.0"
+                ],
+                [
+                  "temperature",
+                  "0"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "wz"
+                ]
+              ]
+            }
+          ],
+          [
+            "c15_wz_thi_vlo",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "1.7"
+                ],
+                [
+                  "temperature",
+                  "100"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "wz"
+                ]
+              ]
+            }
+          ],
+          [
+            "c16_wz_thi_vhi",
+            {
+              "heads": [
+                [
+                  "vacask"
+                ]
+              ],
+              "params": [
+                [
+                  "vdd",
+                  "2.0"
+                ],
+                [
+                  "temperature",
+                  "100"
+                ],
+                [
+                  "mp1vt",
+                  "0.0"
+                ],
+                [
+                  "mp1u0",
+                  "0.0"
+                ],
+                [
+                  "mp2vt",
+                  "0.0"
+                ],
+                [
+                  "mp2u0",
+                  "0.0"
+                ],
+                [
+                  "mp3vt",
+                  "0.0"
+                ],
+                [
+                  "mp3u0",
+                  "0.0"
+                ],
+                [
+                  "mn1vt",
+                  "0.0"
+                ],
+                [
+                  "mn1u0",
+                  "0.0"
+                ],
+                [
+                  "mn2vt",
+                  "0.0"
+                ],
+                [
+                  "mn2u0",
+                  "0.0"
+                ],
+                [
+                  "mn3vt",
+                  "0.0"
+                ],
+                [
+                  "mn3u0",
+                  "0.0"
+                ],
+                [
+                  "mn4vt",
+                  "0.0"
+                ],
+                [
+                  "mn4u0",
+                  "0.0"
+                ],
+                [
+                  "mn5vt",
+                  "0.0"
+                ],
+                [
+                  "mn5u0",
+                  "0.0"
+                ],
+                [
+                  "gvtnmm",
+                  "0.0"
+                ],
+                [
+                  "gu0nmm",
+                  "0.0"
+                ],
+                [
+                  "gvtpmm",
+                  "0.0"
+                ],
+                [
+                  "gu0pmm",
+                  "0.0"
+                ]
+              ],
+              "modules": [
+                [
+                  "wz"
+                ]
+              ]
+            }
+          ]
+        ],
+        "description": ""
+      }
+    ]
+  ],
+  "info": {
+    "version": "1.1",
+    "description": "Analyzing a Miller opamp and postprocessing the results, nominal and corner-based design. "
+  }
+}
