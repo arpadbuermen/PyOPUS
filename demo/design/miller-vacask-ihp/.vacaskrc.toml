@@ -1,0 +1,12 @@
+# VACASK configuration file for the IHP SG13G2 PDK
+# Requires environmental variables PDK_ROOT and PDK (set to ihp-sg13g2).
+# VACASK loads this file from the directory where it is started.
+# Hidden files are not matched by '*' so the demo scripts mirror this
+# file explicitly (mirrorMap entry '.vacaskrc.toml').
+[Paths]
+include_path_prefix = [
+  "$(PDK_ROOT)/$(PDK)/libs.tech/vacask/models",
+  "$(PDK_ROOT)/$(PDK)/libs.ref/sg13g2_stdcell/vacask",
+  "$(PDK_ROOT)/$(PDK)/libs.ref/sg13g2_io/vacask"
+]
+module_path_prefix = [ "$(PDK_ROOT)/$(PDK)/libs.tech/vacask/osdi" ]
