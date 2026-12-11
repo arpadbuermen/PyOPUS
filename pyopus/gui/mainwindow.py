@@ -1416,7 +1416,10 @@ def main():
 			sys.exit(code)
 
 	app = QApplication(sys.argv)
-	
+	# Use the same compact style on all platforms, unless the user chose one
+	if not os.environ.get("QT_STYLE_OVERRIDE"):
+		app.setStyle("Fusion")
+
 	w=QPMainWindow()
 	mainWindow=w
 	icon=QIcon()

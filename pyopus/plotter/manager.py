@@ -105,7 +105,10 @@ def GUIentry(args, queue, lock):
 	from .controlw import QPControlWindow
 	
 	app=QApplication(args)
-	
+	# Use the same compact style on all platforms, unless the user chose one
+	if not os.environ.get("QT_STYLE_OVERRIDE"):
+		app.setStyle("Fusion")
+
 	running=True
 	
 	w=QPControlWindow(None, queue=queue, lock=lock)
