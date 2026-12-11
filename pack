@@ -91,12 +91,12 @@ if [ "$SKIP_DOCS" != "1" ]; then
 
 	mkdir -p staging/$basename/demo
 	cp -R demo/* staging/$basename/demo
-	find staging/$basename/demo/gui -name pyopusgui.config -exec rm \{\} \;
 	find staging/$basename/demo/gui -type f -name "*.pck" -exec rm \{\} \;
 
 	echo
 	echo Packing
-	tar cfz dist/$docdemofile -C staging $basename
+	# GUI config files hold local host names and must never be distributed
+	tar cfz dist/$docdemofile --exclude=pyopusgui.config -C staging $basename
 fi
 
 echo
